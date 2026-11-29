@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>裏情報｜Hearts2Hearts メンバーサイト</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body>
+<nav class="site-nav" aria-label="メンバー一覧">
+      <p class="nav-label">Hearts2Hearts コミュニティ</p>
+      <div class="nav-links" id="navLinks">
+        <a href="../index.html" data-route="top"><img src="../images/p0001.webp" decoding="async" alt="" loading="lazy" />トップ</a>
+        <a href="../members/jiwoo.html" data-route="jiwoo"><img src="../images/p0002.webp" decoding="async" alt="" loading="lazy" />ジウ</a>
+        <a href="../members/carmen.html" data-route="carmen"><img src="../images/p0126.webp" decoding="async" alt="" loading="lazy" />カルメン</a>
+        <a href="../members/yuha.html" data-route="yuha"><img src="../images/p0226.webp" decoding="async" alt="" loading="lazy" />ユハ</a>
+        <a href="../members/stella.html" data-route="stella"><img src="../images/p0314.webp" decoding="async" alt="" loading="lazy" />ステラ</a>
+        <a href="../members/juun.html" data-route="juun"><img src="../images/p0409.webp" decoding="async" alt="" loading="lazy" />ジューン</a>
+        <a href="../members/ana.html" data-route="ana"><img src="../images/p0491.webp" decoding="async" alt="" loading="lazy" />エイナ</a>
+        <a href="../members/ian.html" data-route="ian"><img src="../images/p0576.webp" decoding="async" alt="" loading="lazy" />イアン</a>
+        <a href="../members/yeon.html" data-route="yeon"><img src="../images/p0009.webp" decoding="async" alt="" loading="lazy" />イェオン</a>
+        <a href="../frames/mikakunin.html" data-route="mikakunin" class="frame-link">未確認</a>
+        <a href="../frames/urajouhou.html" data-route="urajouhou" aria-current="page" class="frame-link">裏情報</a>
+        <a href="../frames/xkoe.html" data-route="xkoe" class="frame-link">Xの声</a>
+      </div>
+    </nav>
+    <main>
+<section class="view" id="view-urajouhou">
+        <a class="back-link" href="../index.html">← トップへ戻る</a>
+        <div class="member-title">
+          <h1>裏情報</h1>
+        </div>
+        <p>リーク系・関係者系の話を置く枠です。報道とは混ぜずに分けています。</p>
+        <div class="frame-note">この枠の話にはデマの可能性もあります。出典が公式発表や媒体の報道で確認できるまでは、確定情報として扱わないでください。</div>
+        <div class="empty-box">
+          <div class="big">現在、掲載中の項目はありません</div>
+          <p>裏情報が出てきたら、ここに時系列で追加します。</p>
+        </div>
+      </section>
+    </main>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="写真の拡大表示">
+      <button type="button" class="lb-btn lb-close" id="lbClose">閉じる ✕</button>
+      <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="前の写真">‹</button>
+      <figure>
+        <img id="lbImg" alt="" />
+        <figcaption>
+          <div class="lb-date" id="lbDate"></div>
+          <p class="lb-cap" id="lbCap"></p>
+          <div class="lb-count" id="lbCount"></div>
+        </figcaption>
+      </figure>
+      <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="次の写真">›</button>
+    </div>
+
+    
+
+    <script src="../assets/app.js"></script>
+  </body>
+</html>
