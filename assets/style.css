@@ -74,12 +74,14 @@
       .nav-links a:hover { color: var(--accent); }
       .nav-links a[aria-current="page"] { color: var(--accent); font-weight: 700; }
       .nav-links a[aria-current="page"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent); }
-      .nav-links a.frame-link {
-        flex-direction: row; align-self: center; white-space: nowrap;
+      .frame-row { display: flex; gap: 8px; margin-top: 8px; }
+      .frame-row a {
+        flex: 1; text-align: center; padding: 9px 10px;
         border: 1px dashed var(--line); background: var(--surface);
-        border-radius: 999px; padding: 10px 14px; font-size: 12px; font-weight: 700;
+        border-radius: 999px; color: var(--ink);
+        text-decoration: none; font-weight: 700; font-size: 13px;
       }
-      .nav-links a.frame-link[aria-current="page"] { background: var(--accent); border: 1px solid var(--accent); color: var(--accent-ink); }
+      .frame-row a[aria-current="page"] { background: var(--accent); border: 1px solid var(--accent); color: var(--accent-ink); }
 
       main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 56px; }
       .view[hidden] { display: none; }
@@ -525,3 +527,7 @@
 .update-list .u-date { flex: 0 0 auto; color: var(--ink-soft); font-size: 12px; padding-top: 2px; }
 
 .sched-badge { display: inline-block; font-size: 11px; font-weight: 700; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 1px 8px; margin-right: 8px; vertical-align: 2px; }
+
+/* update ring (story style) */
+.nav-links a.has-new img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px #f2547d; }
+.nav-links a.has-new[aria-current="page"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent); }
