@@ -523,3 +523,5 @@
 .update-list { list-style: none; margin: 10px 0 0; padding: 0; }
 .update-list li { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
 .update-list .u-date { flex: 0 0 auto; color: var(--ink-soft); font-size: 12px; padding-top: 2px; }
+
+.sched-badge { display: inline-block; font-size: 11px; font-weight: 700; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: 1px 8px; margin-right: 8px; vertical-align: 2px; }
