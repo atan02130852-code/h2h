@@ -87,6 +87,7 @@
         color: var(--accent-ink);
       }
       .nav-links a.frame-link { background: var(--surface); border-style: dashed; }
+      .nav-links a.frame-link[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); border-style: solid; }
 
       main { max-width: 1080px; margin: 0 auto; padding: 20px 16px 56px; }
       .view[hidden] { display: none; }
