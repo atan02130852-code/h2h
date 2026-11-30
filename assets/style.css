@@ -531,3 +531,5 @@
 /* update ring (story style) */
 .nav-links a.has-new img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px #f2547d; }
 .nav-links a.has-new[aria-current="page"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 5px var(--accent); }
+
+#newest { scroll-margin-top: 16px; }
