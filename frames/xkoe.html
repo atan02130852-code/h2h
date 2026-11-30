@@ -24,8 +24,7 @@
         <a href="../members/ana.html" data-route="ana"><img src="../images/p0491.webp" decoding="async" alt="" loading="lazy" />エイナ</a>
         <a href="../members/ian.html" data-route="ian"><img src="../images/p0576.webp" decoding="async" alt="" loading="lazy" />イアン</a>
         <a href="../members/yeon.html" data-route="yeon"><img src="../images/p0009.webp" decoding="async" alt="" loading="lazy" />イェオン</a>
-        <a href="../frames/mikakunin.html" data-route="mikakunin" class="frame-link">未確認</a>
-        <a href="../frames/urajouhou.html" data-route="urajouhou" class="frame-link">裏情報</a>
+        <a href="../frames/schedule.html" data-route="schedule" class="frame-link">この先の予定</a>
         <a href="../frames/xkoe.html" data-route="xkoe" aria-current="page" class="frame-link">Xの声</a>
       </div>
     </nav>
@@ -52,6 +51,23 @@
         <section class="block">
           <h2>メンバー別・ハッシュタグで見つけた写真・動画ポスト</h2>
           <p class="sub">メンバーのハッシュタグ（#지우、#카르멘、#유하、#스텔라、#주은、#에이나、#이안、#예온）で探した写真・動画ポストを、メンバーごとにツイート風のカードで載せています。各カードは、上が動画（サムネイルを押すと出典のXポストが開き、動画が見られます）、下がポスト本文と動画・写真の説明という並びです。単独ポストが確認できなかったメンバー（ユハ・ステラ・イェオン・エイナ）には、確認できた全員ポストや共演ポストをそのメンバーのカードとして置いています。メンバー内では新しい順（上が最新・下が最古）です。</p>
+
+          <div class="x-filter" id="xFilter">
+            <p class="xf-label">メンバーで絞り込む（複数えらべます）</p>
+            <div class="xf-chips">
+              <button type="button" class="xf-chip" data-key="all" aria-pressed="false">全員</button>
+              <button type="button" class="xf-chip" data-key="jiwoo" aria-pressed="false">ジウ</button>
+              <button type="button" class="xf-chip" data-key="carmen" aria-pressed="false">カルメン</button>
+              <button type="button" class="xf-chip" data-key="yuha" aria-pressed="false">ユハ</button>
+              <button type="button" class="xf-chip" data-key="stella" aria-pressed="false">ステラ</button>
+              <button type="button" class="xf-chip" data-key="juun" aria-pressed="false">ジューン</button>
+              <button type="button" class="xf-chip" data-key="ana" aria-pressed="false">エイナ</button>
+              <button type="button" class="xf-chip" data-key="ian" aria-pressed="false">イアン</button>
+              <button type="button" class="xf-chip" data-key="yeon" aria-pressed="false">イェオン</button>
+              <button type="button" class="xf-chip" data-key="__reset" aria-pressed="false">全部表示</button>
+            </div>
+            <p class="xf-note" id="xfNote">いまは全員分を表示しています。</p>
+          </div>
 
           <h3 class="x-member-title">全員 <span class="x-tag">#HEARTS2HEARTS #하츠투하츠</span></h3>
           <div class="x-post-list">
@@ -418,5 +434,45 @@
     
 
     <script src="../assets/app.js?v=3"></script>
+
+    <script>
+    (function () {
+      var names = {'全員':'all','ジウ':'jiwoo','カルメン':'carmen','ユハ':'yuha','ステラ':'stella','ジューン':'juun','エイナ':'ana','イアン':'ian','イェオン':'yeon'};
+      var pairs = [];
+      document.querySelectorAll('h3.x-member-title').forEach(function (t) {
+        var label = t.textContent.trim().split(/\s/)[0];
+        var key = names[label];
+        var list = t.nextElementSibling;
+        if (key && list) pairs.push({key: key, title: t, list: list});
+      });
+      var selected = new Set();
+      var note = document.getElementById('xfNote');
+      function apply() {
+        var shown = 0;
+        pairs.forEach(function (p) {
+          var on = selected.size === 0 || selected.has(p.key);
+          p.title.style.display = on ? '' : 'none';
+          p.list.style.display = on ? '' : 'none';
+          if (on) shown++;
+        });
+        if (note) note.textContent = selected.size === 0 ? 'いまは全員分を表示しています。' : 'えらんだメンバーの分だけ表示しています（' + shown + '枠）。';
+      }
+      document.querySelectorAll('#xFilter .xf-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var k = btn.getAttribute('data-key');
+          if (k === '__reset') {
+            selected.clear();
+            document.querySelectorAll('#xFilter .xf-chip').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+          } else if (selected.has(k)) {
+            selected.delete(k); btn.setAttribute('aria-pressed', 'false');
+          } else {
+            selected.add(k); btn.setAttribute('aria-pressed', 'true');
+          }
+          apply();
+        });
+      });
+      apply();
+    })();
+    </script>
   </body>
 </html>

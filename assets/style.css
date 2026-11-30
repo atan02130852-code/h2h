@@ -507,3 +507,15 @@
         color: var(--ink-soft);
       }
       footer p { margin: 4px 0; }
+
+/* Xの声 メンバー絞り込み */
+.x-filter { margin: 14px 0 6px; }
+.x-filter .xf-label { font-weight: 700; margin: 0 0 8px; }
+.xf-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.xf-chip { border: 1px solid currentColor; border-radius: 999px; padding: 6px 14px; background: transparent; color: inherit; font: inherit; cursor: pointer; opacity: .65; }
+.xf-chip[aria-pressed="true"] { opacity: 1; font-weight: 700; box-shadow: inset 0 0 0 1px currentColor; }
+.xf-note { margin: 8px 0 0; font-size: .9em; opacity: .8; }
+.sched-list { list-style: none; padding: 0; margin: 0; }
+.sched-list li { padding: 12px 0; border-bottom: 1px solid rgba(127,127,127,.35); }
+.sched-date { font-weight: 900; }
+.sched-name { font-weight: 700; }
