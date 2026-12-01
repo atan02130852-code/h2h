@@ -78,8 +78,14 @@
             var gallery = [];
             galleries.push(gallery);
             if (posts.length === 1) feed.classList.add("is-single");
-            for (var p = 0; p < posts.length; p++) {
-              var post = posts[p];
+            var groups = [];
+            for (var gi = 0; gi < posts.length; gi++) {
+              var gDateEl = posts[gi].querySelector(".p-date");
+              var gDate = gDateEl ? gDateEl.textContent.replace(/\s+/g, " ").trim() : "";
+              if (groups.length && groups[groups.length - 1].date === gDate) groups[groups.length - 1].posts.push(posts[gi]);
+              else groups.push({ date: gDate, posts: [posts[gi]] });
+            }
+            function makeTile(post) {
               var img = post.querySelector("img");
               var dateEl = post.querySelector(".p-date");
               var dateText = dateEl ? dateEl.textContent.replace(/\s+/g, " ").trim() : "";
@@ -122,8 +128,50 @@
               (function (gal, ix) {
                 tile.addEventListener("click", function () { openLightbox(gal, ix); });
               })(gallery, myIndex);
-              feed.appendChild(tile);
-              post.parentNode.removeChild(post);
+              return tile;
+            }
+            for (var g = 0; g < groups.length; g++) {
+              var grp = groups[g];
+              if (grp.posts.length === 1) {
+                feed.appendChild(makeTile(grp.posts[0]));
+              } else {
+                var wrap = document.createElement("div");
+                wrap.className = "car-wrap";
+                var head = document.createElement("div");
+                head.className = "car-date";
+                head.textContent = grp.date + " ・ " + grp.posts.length + "枚";
+                wrap.appendChild(head);
+                var track = document.createElement("div");
+                track.className = "car-track";
+                for (var k = 0; k < grp.posts.length; k++) {
+                  var t = makeTile(grp.posts[k]);
+                  t.classList.add("car-slide");
+                  track.appendChild(t);
+                }
+                wrap.appendChild(track);
+                var dots = document.createElement("div");
+                dots.className = "car-dots";
+                for (var d = 0; d < grp.posts.length; d++) {
+                  var dot = document.createElement("span");
+                  dot.className = "car-dot" + (d === 0 ? " on" : "");
+                  dots.appendChild(dot);
+                }
+                wrap.appendChild(dots);
+                (function (trackEl, dotsEl) {
+                  trackEl.addEventListener("scroll", function () {
+                    var slide = trackEl.querySelector(".car-slide");
+                    if (!slide) return;
+                    var w = slide.getBoundingClientRect().width + 6;
+                    var ix = Math.round(trackEl.scrollLeft / w);
+                    var ds = dotsEl.querySelectorAll(".car-dot");
+                    for (var q = 0; q < ds.length; q++) ds[q].classList.toggle("on", q === ix);
+                  }, { passive: true });
+                })(track, dots);
+                feed.appendChild(wrap);
+              }
+            }
+            for (var rm = 0; rm < posts.length; rm++) {
+              if (posts[rm].parentNode) posts[rm].parentNode.removeChild(posts[rm]);
             }
           })(feeds[f]);
         }

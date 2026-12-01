@@ -532,20 +532,20 @@
 .sched-badge { display: inline-block; font-size: 11px; font-weight: 700; border: 1px solid var(--accent-light, var(--accent)); color: var(--accent-light, var(--accent)); border-radius: 999px; padding: 1px 8px; margin-right: 8px; vertical-align: 2px; }
 
 /* member color rings (each member's own theme color) */
-.nav-links a[data-route="jiwoo"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #2e4a73; }
-.nav-links a[data-route="carmen"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #d94f7a; }
+.nav-links a[data-route="jiwoo"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #0e8a5f; }
+.nav-links a[data-route="carmen"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #e86a97; }
 .nav-links a[data-route="yuha"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #3f97c9; }
-.nav-links a[data-route="stella"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #d96ba0; }
-.nav-links a[data-route="juun"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #6c5bb5; }
-.nav-links a[data-route="ana"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #a58bc0; }
+.nav-links a[data-route="stella"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #c23a78; }
+.nav-links a[data-route="juun"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #3366b3; }
+.nav-links a[data-route="ana"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #b7a6d9; }
 .nav-links a[data-route="ian"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #9357a8; }
 .nav-links a[data-route="yeon"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #c9930a; }
-.nav-links a[data-route="jiwoo"][aria-current="page"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 6px #2e4a73; }
-.nav-links a[data-route="carmen"][aria-current="page"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 6px #d94f7a; }
+.nav-links a[data-route="jiwoo"][aria-current="page"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 6px #0e8a5f; }
+.nav-links a[data-route="carmen"][aria-current="page"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 6px #e86a97; }
 .nav-links a[data-route="yuha"][aria-current="page"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 6px #3f97c9; }
-.nav-links a[data-route="stella"][aria-current="page"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 6px #d96ba0; }
-.nav-links a[data-route="juun"][aria-current="page"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 6px #6c5bb5; }
-.nav-links a[data-route="ana"][aria-current="page"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 6px #a58bc0; }
+.nav-links a[data-route="stella"][aria-current="page"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 6px #c23a78; }
+.nav-links a[data-route="juun"][aria-current="page"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 6px #3366b3; }
+.nav-links a[data-route="ana"][aria-current="page"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 6px #b7a6d9; }
 .nav-links a[data-route="ian"][aria-current="page"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 6px #9357a8; }
 .nav-links a[data-route="yeon"][aria-current="page"] img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 6px #c9930a; }
 /* NEW badge (update marker, separate from rings) */
@@ -553,3 +553,13 @@
 .new-badge { position: absolute; top: -5px; right: -10px; background: #f2547d; color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .04em; padding: 2px 6px; border-radius: 999px; box-shadow: 0 1px 3px rgba(0,0,0,.25); z-index: 1; }
 
 #newest { scroll-margin-top: 16px; }
+
+/* same-date photo carousel */
+.car-wrap { grid-column: 1 / -1; }
+.car-date { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin: 4px 0 6px; }
+.car-track { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.car-track::-webkit-scrollbar { display: none; }
+.car-slide { flex: 0 0 86%; width: auto; aspect-ratio: 4 / 5; scroll-snap-align: start; border-radius: 14px; }
+.car-dots { display: flex; gap: 6px; justify-content: center; margin-top: 8px; }
+.car-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line); transition: background .2s; }
+.car-dot.on { background: var(--accent-light, var(--accent)); }
