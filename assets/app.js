@@ -313,4 +313,26 @@
           for (var fj = 0; fj < igFrames.length; fj++) loadIgFrame(igFrames[fj]);
         }
 
+        /* ---------- グループの歩み：最新10件＋もっと見る ---------- */
+        var tl = document.getElementById("groupTimeline");
+        var tlBtn = document.getElementById("groupTimelineMore");
+        if (tl && tlBtn) {
+          var tlHidden = tl.children.length - 10;
+          function tlLabel() {
+            tlBtn.textContent = tl.classList.contains("collapsed")
+              ? "もっと見る（残り" + tlHidden + "件）"
+              : "閉じる";
+          }
+          if (tlHidden > 0) {
+            tlLabel();
+            tlBtn.addEventListener("click", function () {
+              tl.classList.toggle("collapsed");
+              tlLabel();
+            });
+          } else {
+            tl.classList.remove("collapsed");
+            tlBtn.style.display = "none";
+          }
+        }
+
       })();

@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="stylesheet" href="assets/style.css?v=2" />
   </head>
   <body>
 <nav class="site-nav" aria-label="メンバー一覧">
@@ -55,7 +55,7 @@
         <section class="block">
           <h2>グループの歩み</h2>
           <p class="sub">Hearts2Hearts全体の主な出来事を、新しい順（上が最新・下が最古）にまとめています。</p>
-          <ol class="timeline">
+          <ol class="timeline collapsed" id="groupTimeline">
             <li><div class="t-date">2026年12月13日</div><div class="t-body"><h3>MUSIC BANK日本公演を終え金浦空港に帰国</h3><p>東京・MUFGスタジアム（国立競技場）で開催された「2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN」の日程を終え、12月13日午後に金浦国際空港を通じて日本から帰国した。</p><p class="src">出典：<a href="https://www2.newsen.com/news_view.php?uid=202612131722521310" target="_blank" rel="noopener">Newsen（2026年12月13日）</a></p></div></li>
             <li><div class="t-date">2026年12月12日</div><div class="t-body"><h3>「2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN」DAY 1に出演</h3><p>東京・MUFGスタジアム（国立競技場）で開催されたKBSの年末K-POP特番「2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN」のDAY 1に出演し、「Lemon Tang (Parade Ver.)」を披露した。DAY 1にはMISAMO、NAYEON（TWICE）、ATEEZ、aespa、NiziU、INI、RIIZE、TWS、NCT WISH、KickFlip、ALPHA DRIVE ONEも出演した。この日の模様は12月29日にKBS WorldとHuluで放送・配信される予定です。</p><p class="src">出典：<a href="https://www.mapion.co.jp/news/release/000000146.000058351-all/" target="_blank" rel="noopener">MUSIC BANK GLOBAL FESTIVAL IN JAPAN 公式発表（PR TIMES）</a></p></div></li>
             <li><div class="t-date">2026年12月11日</div><div class="t-body"><h3>MUSIC BANK GLOBAL FESTIVALのため金浦空港から出国</h3><p>12月12日・13日に東京・MUFGスタジアム（国立競技場）で開催される「2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN」に出演するため、12月11日午後に金浦国際空港から日本へ出国した。</p><p class="src">出典：<a href="https://kstyle.com/article.ksn?articleNo=2287490" target="_blank" rel="noopener">Kstyle（2026年12月11日）</a></p></div></li>
@@ -90,6 +90,7 @@
             <li><div class="t-date">2025年2月24日</div><div class="t-body"><h3>『The Chase』でデビュー</h3><p>1stシングルアルバム『The Chase』をリリースし、デビューショーケース「Chase Our Hearts」を開催。公式ファンダムネーム「S2U（ハチュ）」が発表された。</p></div></li>
             <li><div class="t-date">2025年1月12日</div><div class="t-body"><h3>デビュー予告映像を公開</h3><p>高尺スカイドームで開催されたSM創立30周年コンサート「SMTOWN LIVE 2025」で、グループ名とメンバーが初めて公開された。</p></div></li>
           </ol>
+          <button type="button" class="more-btn" id="groupTimelineMore">もっと見る</button>
           <p class="src">出典：<a href="https://ja.wikipedia.org/wiki/Hearts2Hearts" target="_blank" rel="noopener">Wikipedia「Hearts2Hearts」</a></p>
         </section>
 
@@ -215,6 +216,6 @@
 
     
 
-    <script src="assets/app.js?v=3"></script>
+    <script src="assets/app.js?v=4"></script>
   </body>
 </html>
