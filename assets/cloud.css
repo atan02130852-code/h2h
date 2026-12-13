@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Yomogi&display=swap");
 
 /* Hearts2Hearts 雲もくもくテーマ（雑誌風リデザイン） */
 :root, :root[data-theme="dark"] {
@@ -56,6 +56,7 @@ body::before {
 
 h1, h2, h3, .round { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; }
 h1 {
+  font-family: "Yomogi", cursive; font-weight: 400;
   background: linear-gradient(92deg, #ff1f7a, #ff7a1f 32%, #8b3dff 68%, #00b7ff);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 2px 0 rgba(255,255,255,.9));
