@@ -452,6 +452,7 @@
     <script>
     (function () {
       var names = {'全員':'all','ジウ':'jiwoo','カルメン':'carmen','ユハ':'yuha','ステラ':'stella','ジューン':'juun','エイナ':'ana','イアン':'ian','イェオン':'yeon'};
+      var memberNames = {'ジウ':'jiwoo','カルメン':'carmen','ユハ':'yuha','ステラ':'stella','ジューン':'juun','エイナ':'ana','イアン':'ian','イェオン':'yeon'};
       var pairs = [];
       document.querySelectorAll('h3.x-member-title').forEach(function (t) {
         var label = t.textContent.trim().split(/\s/)[0];
@@ -459,17 +460,32 @@
         var list = t.nextElementSibling;
         if (key && list) pairs.push({key: key, title: t, list: list});
       });
+      var items = [];
+      document.querySelectorAll('ol.timeline > li').forEach(function (li) {
+        var h = li.querySelector('h3');
+        var title = h ? h.textContent : '';
+        var keys = [];
+        Object.keys(memberNames).forEach(function (n) {
+          if (title.indexOf(n) !== -1) keys.push(memberNames[n]);
+        });
+        if (keys.length === 0) keys = ['all'];
+        items.push({el: li, keys: keys});
+      });
       var selected = new Set();
       var note = document.getElementById('xfNote');
       function apply() {
-        var shown = 0;
+        var shownItems = 0;
+        items.forEach(function (it) {
+          var on = selected.size === 0 || it.keys.some(function (k) { return selected.has(k); });
+          it.el.style.display = on ? '' : 'none';
+          if (on) shownItems++;
+        });
         pairs.forEach(function (p) {
           var on = selected.size === 0 || selected.has(p.key);
           p.title.style.display = on ? '' : 'none';
           p.list.style.display = on ? '' : 'none';
-          if (on) shown++;
         });
-        if (note) note.textContent = selected.size === 0 ? 'いまは全員分を表示しています。' : 'えらんだメンバーの分だけ表示しています（' + shown + '枠）。';
+        if (note) note.textContent = selected.size === 0 ? 'いまは全員分を表示しています。' : 'えらんだメンバーの分だけ表示しています（話題' + shownItems + '件）。';
       }
       document.querySelectorAll('#xFilter .xf-chip').forEach(function (btn) {
         btn.addEventListener('click', function () {

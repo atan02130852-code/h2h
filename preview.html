@@ -7,112 +7,192 @@
     <title>Hearts2Hearts MAGAZINE（試作）</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <style>
       :root {
-        --paper: #faf6ef;
-        --ink: #1c1a17;
-        --ink-soft: #6b6459;
-        --accent: #d1204f;
-        --pink: #f3bcc9;
-        --line: #1c1a17;
+        --ink: #43355c;
+        --ink-soft: #8a7ba8;
+        --pink: #ff7eb0;
+        --pink-deep: #f24e8c;
+        --sky: #6fc3ff;
+        --lav: #b79cff;
+        --card: rgba(255, 255, 255, .82);
       }
       * { box-sizing: border-box; }
       body {
-        margin: 0; background: var(--paper); color: var(--ink);
+        margin: 0; color: var(--ink);
         font-family: "Noto Sans JP", sans-serif;
+        background: linear-gradient(180deg, #a8dcff 0%, #cfe9ff 26%, #ffe0ef 62%, #fff3e2 100%);
+        background-attachment: fixed;
         -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
       }
-      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 64px; }
-      .serif { font-family: "Noto Serif JP", serif; }
+      .round { font-family: "M PLUS Rounded 1c", sans-serif; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 18px 72px; position: relative; z-index: 1; }
+
+      /* ---------- 雲 ---------- */
+      .cloud {
+        position: fixed; z-index: 0; pointer-events: none;
+        background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,0));
+        border-radius: 50%; filter: blur(6px);
+        animation: drift linear infinite;
+      }
+      @keyframes drift {
+        from { transform: translateX(-12vw); }
+        to { transform: translateX(112vw); }
+      }
+      .sparkle { position: fixed; z-index: 0; pointer-events: none; color: #fff; text-shadow: 0 0 10px #ffd9ec; animation: twinkle 2.6s ease-in-out infinite; }
+      @keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
 
       /* ---------- マストヘッド ---------- */
-      .masthead { text-align: center; padding: 28px 0 14px; border-bottom: 3px solid var(--line); }
-      .masthead .kicker { font-size: 11px; letter-spacing: .35em; font-weight: 700; color: var(--accent); }
-      .masthead h1 {
-        margin: 6px 0 2px; font-family: "Noto Serif JP", serif; font-weight: 900;
-        font-size: clamp(38px, 9vw, 72px); letter-spacing: .01em; line-height: 1.05;
+      .masthead { text-align: center; padding: 36px 0 6px; }
+      .masthead .kicker {
+        display: inline-block; padding: 5px 18px; border-radius: 999px;
+        background: linear-gradient(90deg, var(--pink), var(--lav), var(--sky));
+        color: #fff; font-size: 11px; font-weight: 900; letter-spacing: .35em;
+        box-shadow: 0 6px 18px rgba(242, 78, 140, .35);
       }
-      .masthead .sub { font-size: 12.5px; letter-spacing: .2em; color: var(--ink-soft); font-weight: 700; }
+      .masthead h1 {
+        margin: 14px 0 4px; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800;
+        font-size: clamp(42px, 10.5vw, 80px); line-height: 1.05; letter-spacing: .01em;
+        background: linear-gradient(92deg, #f24e8c, #ff8fb8 34%, #9a7bff 68%, #4fb3ff);
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 3px 0 rgba(255,255,255,.9)) drop-shadow(0 10px 22px rgba(154,123,255,.35));
+      }
+      .masthead .sub { font-weight: 900; font-size: 14px; letter-spacing: .18em; color: #fff; text-shadow: 0 2px 10px rgba(120,90,200,.55); }
       .issue-bar {
-        display: flex; justify-content: space-between; gap: 12px;
-        padding: 8px 2px; border-bottom: 1px solid var(--line);
-        font-size: 11.5px; font-weight: 700; letter-spacing: .12em;
+        display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px;
+      }
+      .issue-bar span {
+        background: var(--card); border-radius: 999px; padding: 6px 16px;
+        font-size: 12px; font-weight: 900; letter-spacing: .08em;
+        box-shadow: 0 6px 16px rgba(120,90,200,.18);
       }
 
       /* ---------- 表紙 ---------- */
-      .cover { position: relative; margin-top: 18px; }
-      .cover img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+      .cover { position: relative; margin-top: 22px; }
+      .cover img {
+        display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+        border-radius: 36px; border: 6px solid rgba(255,255,255,.9);
+        box-shadow: 0 24px 48px rgba(120,90,200,.35);
+      }
       .cover-lines {
-        position: absolute; left: 14px; bottom: 14px; right: 14px;
-        display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+        position: absolute; left: 16px; bottom: 16px; right: 16px;
+        display: flex; flex-direction: column; align-items: flex-start; gap: 9px;
       }
       .cover-lines .cl {
-        background: var(--paper); padding: 6px 12px; font-weight: 900;
-        font-family: "Noto Serif JP", serif; font-size: clamp(15px, 4vw, 24px); line-height: 1.3;
+        background: rgba(255,255,255,.94); padding: 8px 18px; border-radius: 999px;
+        font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800;
+        font-size: clamp(15px, 4.2vw, 25px); line-height: 1.3;
+        box-shadow: 0 10px 24px rgba(120,90,200,.3);
       }
-      .cover-lines .cl em { font-style: normal; color: var(--accent); }
-      .cover-cap { font-size: 11.5px; color: var(--ink-soft); margin-top: 8px; }
+      .cover-lines .cl em { font-style: normal; color: var(--pink-deep); }
+      .cover-lines .cl.hot { background: linear-gradient(90deg, var(--pink-deep), #ff9a5c); color: #fff; }
+      .cover-lines .cl.hot em { color: #fff7ae; }
+      .cover-cap { font-size: 11.5px; color: #fff; text-shadow: 0 1px 6px rgba(120,90,200,.6); margin-top: 10px; text-align: center; font-weight: 700; }
 
       /* ---------- セクション見出し ---------- */
-      .sec { margin-top: 48px; }
-      .sec-head { border-top: 3px solid var(--line); padding-top: 10px; display: flex; align-items: baseline; gap: 14px; }
-      .sec-head .no { font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 15px; color: var(--accent); }
-      .sec-head h2 { margin: 0; font-family: "Noto Serif JP", serif; font-weight: 900; font-size: clamp(24px, 6vw, 36px); }
-      .sec-head .en { font-size: 11px; letter-spacing: .3em; font-weight: 700; color: var(--ink-soft); }
+      .sec { margin-top: 52px; }
+      .sec-head { display: flex; align-items: center; gap: 12px; }
+      .sec-head .no {
+        font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 14px; color: #fff;
+        background: linear-gradient(135deg, var(--pink), var(--lav));
+        border-radius: 999px; padding: 6px 14px; box-shadow: 0 8px 18px rgba(242,78,140,.35);
+      }
+      .sec-head h2 {
+        margin: 0; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800;
+        font-size: clamp(26px, 6.5vw, 38px); color: #fff;
+        text-shadow: 0 3px 0 rgba(154,123,255,.45), 0 10px 24px rgba(120,90,200,.4);
+      }
+      .sec-head .en { font-size: 11px; letter-spacing: .3em; font-weight: 900; color: #fff; opacity: .85; }
+
+      .panel {
+        background: var(--card); border-radius: 32px; margin-top: 18px;
+        padding: 10px 22px; box-shadow: 0 18px 40px rgba(120,90,200,.22);
+        backdrop-filter: blur(8px);
+      }
 
       /* ---------- 目次 ---------- */
-      .toc { list-style: none; margin: 18px 0 0; padding: 0; }
-      .toc li { border-bottom: 1px dotted #b9b0a0; }
+      .toc { list-style: none; margin: 0; padding: 6px 0; }
+      .toc li + li { border-top: 2px dotted #e5d5f5; }
       .toc a {
-        display: flex; align-items: baseline; gap: 12px; padding: 12px 2px;
-        color: inherit; text-decoration: none; font-weight: 700; font-size: 16px;
+        display: flex; align-items: baseline; gap: 12px; padding: 14px 2px;
+        color: inherit; text-decoration: none; font-weight: 900; font-size: 16.5px;
       }
-      .toc .pg { font-family: "Noto Serif JP", serif; font-weight: 900; color: var(--accent); min-width: 2.2em; }
-      .toc .dots { flex: 1; border-bottom: 1px dotted #b9b0a0; transform: translateY(-4px); }
-      .toc .note { font-size: 12px; color: var(--ink-soft); font-weight: 500; }
+      .toc .pg { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; color: var(--pink-deep); min-width: 2.4em; }
+      .toc .dots { flex: 1; border-bottom: 2px dotted #e5d5f5; transform: translateY(-4px); }
+      .toc .note { font-size: 12px; color: var(--ink-soft); font-weight: 700; }
 
       /* ---------- メンバー特集 ---------- */
-      .members { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 14px; margin-top: 20px; }
+      .members { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 14px; margin-top: 20px; }
       @media (min-width: 720px) { .members { grid-template-columns: repeat(4, 1fr); } }
-      .member { text-decoration: none; color: inherit; }
-      .member img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; filter: saturate(1.05); }
-      .member .m-no { font-size: 11px; font-weight: 900; letter-spacing: .2em; color: var(--accent); margin-top: 8px; }
-      .member .m-name { font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 22px; line-height: 1.2; }
-      .member .m-en { font-size: 11px; letter-spacing: .25em; font-weight: 700; color: var(--ink-soft); }
-      .member .m-meta { font-size: 12.5px; color: var(--ink-soft); margin-top: 3px; }
+      .member {
+        text-decoration: none; color: inherit; background: var(--card);
+        border-radius: 28px; padding: 10px 10px 14px; text-align: center;
+        box-shadow: 0 16px 34px rgba(120,90,200,.22); backdrop-filter: blur(8px);
+      }
+      .member img {
+        display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover;
+        border-radius: 20px;
+      }
+      .member .m-no { font-size: 11px; font-weight: 900; letter-spacing: .2em; color: var(--pink-deep); margin-top: 10px; }
+      .member .m-name { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 23px; line-height: 1.2; }
+      .member .m-en { font-size: 11px; letter-spacing: .25em; font-weight: 900; color: var(--ink-soft); }
+      .member .m-meta { font-size: 12.5px; color: var(--ink-soft); margin-top: 3px; font-weight: 700; }
 
-      /* ---------- 歩み（編集記事風） ---------- */
-      .story { display: grid; gap: 0; margin-top: 8px; }
-      .story article { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid #ddd3c2; }
-      .story .date { font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 14px; color: var(--accent); padding-top: 3px; }
-      .story h3 { margin: 0 0 4px; font-family: "Noto Serif JP", serif; font-weight: 700; font-size: 18px; line-height: 1.45; }
-      .story p { margin: 0; font-size: 14px; line-height: 1.75; color: #3d382f; }
-      @media (max-width: 520px) { .story article { grid-template-columns: 1fr; gap: 2px; } }
+      /* ---------- 歩み ---------- */
+      .story article { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 18px 0; }
+      .story article + article { border-top: 2px dotted #e5d5f5; }
+      .story .date {
+        font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 13.5px; color: #fff;
+        background: linear-gradient(135deg, var(--sky), var(--lav));
+        border-radius: 999px; padding: 5px 0; text-align: center; align-self: start;
+        box-shadow: 0 8px 16px rgba(111,195,255,.4);
+      }
+      .story h3 { margin: 2px 0 4px; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 18.5px; line-height: 1.45; }
+      .story p { margin: 0; font-size: 14px; line-height: 1.8; color: #5d4d80; }
+      @media (max-width: 520px) { .story article { grid-template-columns: 1fr; gap: 8px; } .story .date { justify-self: start; padding: 5px 16px; } }
 
       /* ---------- 写真特集 ---------- */
-      .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 20px; }
-      .photo-grid figure { margin: 0; }
-      .photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-      .photo-grid figcaption { font-size: 12px; color: var(--ink-soft); margin-top: 6px; line-height: 1.6; }
+      .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px; }
+      .photo-grid figure {
+        margin: 0; background: var(--card); border-radius: 26px; padding: 9px 9px 12px;
+        box-shadow: 0 16px 34px rgba(120,90,200,.22); backdrop-filter: blur(8px);
+      }
+      .photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
+      .photo-grid figcaption { font-size: 12px; color: var(--ink-soft); margin-top: 8px; line-height: 1.65; font-weight: 700; padding: 0 4px; }
       .photo-grid .wide { grid-column: 1 / -1; }
       .photo-grid .wide img { aspect-ratio: 16 / 9; }
 
       /* ---------- フッター ---------- */
-      footer { margin-top: 56px; border-top: 3px solid var(--line); padding-top: 14px; text-align: center; }
-      footer .f-title { font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 20px; }
-      footer p { font-size: 12px; color: var(--ink-soft); line-height: 1.8; }
+      footer { margin-top: 60px; text-align: center; }
+      footer .f-title {
+        font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 24px; color: #fff;
+        text-shadow: 0 3px 0 rgba(154,123,255,.45), 0 10px 24px rgba(120,90,200,.4);
+      }
+      footer p { font-size: 12.5px; color: #fff; text-shadow: 0 1px 8px rgba(120,90,200,.65); line-height: 1.9; font-weight: 700; }
       .preview-tag {
-        display: inline-block; margin-top: 10px; padding: 4px 12px;
-        border: 1px solid var(--accent); color: var(--accent);
-        font-size: 11px; font-weight: 900; letter-spacing: .2em; border-radius: 999px;
+        display: inline-block; margin-top: 10px; padding: 6px 18px; border-radius: 999px;
+        background: rgba(255,255,255,.9); color: var(--pink-deep);
+        font-size: 11px; font-weight: 900; letter-spacing: .2em;
+        box-shadow: 0 8px 18px rgba(120,90,200,.25);
       }
     </style>
   </head>
   <body>
+    <div class="cloud" style="width:420px;height:150px;top:4%;animation-duration:75s;"></div>
+    <div class="cloud" style="width:300px;height:110px;top:22%;animation-duration:95s;animation-delay:-40s;"></div>
+    <div class="cloud" style="width:520px;height:180px;top:48%;animation-duration:110s;animation-delay:-70s;"></div>
+    <div class="cloud" style="width:340px;height:120px;top:72%;animation-duration:85s;animation-delay:-25s;"></div>
+    <div class="cloud" style="width:460px;height:160px;top:88%;animation-duration:100s;animation-delay:-55s;"></div>
+    <span class="sparkle" style="top:12%;left:8%;font-size:20px;">✦</span>
+    <span class="sparkle" style="top:30%;left:88%;font-size:16px;animation-delay:-.8s;">✦</span>
+    <span class="sparkle" style="top:55%;left:5%;font-size:15px;animation-delay:-1.6s;">✦</span>
+    <span class="sparkle" style="top:78%;left:92%;font-size:21px;animation-delay:-2.1s;">✦</span>
+
     <div class="wrap">
       <header class="masthead">
-        <div class="kicker">MEMBER MAGAZINE</div>
+        <span class="kicker">MEMBER MAGAZINE</span>
         <h1>Hearts2Hearts</h1>
         <div class="sub">ハーツ・トゥー・ハーツ メンバー専門マガジン</div>
       </header>
@@ -125,8 +205,8 @@
       <section class="cover">
         <img src="images/p0010.webp" alt="Hearts2Hearts メンバー8人" />
         <div class="cover-lines">
-          <span class="cl">AAA 2026で<em>2冠</em>達成</span>
-          <span class="cl">日本デビュー曲『ICONIC HEART』<em>ゴールド認定</em></span>
+          <span class="cl hot">AAA 2026で<em>2冠</em>達成！</span>
+          <span class="cl">『ICONIC HEART』<em>ゴールド認定</em></span>
           <span class="cl">8人の素顔、<em>メンバー特集</em></span>
         </div>
         <p class="cover-cap">表紙：2025年2月24日、デビューショーケース「Chase Our Hearts」での8人。写真：スポーツ朝鮮</p>
@@ -134,13 +214,15 @@
 
       <section class="sec">
         <div class="sec-head"><span class="no">01</span><h2>目次</h2><span class="en">CONTENTS</span></div>
-        <ul class="toc">
-          <li><a href="#members"><span class="pg">P.04</span>メンバー特集<span class="dots"></span><span class="note">8人のプロフィールと写真</span></a></li>
-          <li><a href="#story"><span class="pg">P.12</span>グループの歩み<span class="dots"></span><span class="note">デビューから今日まで</span></a></li>
-          <li><a href="#photos"><span class="pg">P.20</span>イベント衣装<span class="dots"></span><span class="note">ステージの8人</span></a></li>
-          <li><a href="frames/schedule.html"><span class="pg">P.28</span>この先の予定<span class="dots"></span><span class="note">出演情報</span></a></li>
-          <li><a href="frames/xkoe.html"><span class="pg">P.30</span>Xの声<span class="dots"></span><span class="note">話題のポスト</span></a></li>
-        </ul>
+        <div class="panel">
+          <ul class="toc">
+            <li><a href="#members"><span class="pg">P.04</span>メンバー特集<span class="dots"></span><span class="note">8人のプロフィールと写真</span></a></li>
+            <li><a href="#story"><span class="pg">P.12</span>グループの歩み<span class="dots"></span><span class="note">デビューから今日まで</span></a></li>
+            <li><a href="#photos"><span class="pg">P.20</span>イベント衣装<span class="dots"></span><span class="note">ステージの8人</span></a></li>
+            <li><a href="frames/schedule.html"><span class="pg">P.28</span>この先の予定<span class="dots"></span><span class="note">出演情報</span></a></li>
+            <li><a href="frames/xkoe.html"><span class="pg">P.30</span>Xの声<span class="dots"></span><span class="note">話題のポスト</span></a></li>
+          </ul>
+        </div>
       </section>
 
       <section class="sec" id="members">
@@ -159,7 +241,7 @@
 
       <section class="sec" id="story">
         <div class="sec-head"><span class="no">03</span><h2>グループの歩み</h2><span class="en">OUR STORY</span></div>
-        <div class="story">
+        <div class="panel story">
           <article><div class="date">2026.12.12</div><div><h3>MUSIC BANK日本公演に出演</h3><p>東京・国立競技場「2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN」DAY 1で「Lemon Tang (Parade Ver.)」を披露。模様は12月29日にKBS WorldとHuluで放送・配信予定。</p></div></article>
           <article><div class="date">2026.12.10</div><div><h3>『ICONIC HEART』ゴールド認定</h3><p>日本デビューシングルが累計出荷10万枚を突破し、日本レコード協会のゴールド認定を獲得。デビュー後初のゴールド認定となった。</p></div></article>
           <article><div class="date">2026.12.05</div><div><h3>AAA 2026で2冠</h3><p>台湾・高雄の「AAA 2026」でベストアーティスト賞と「RUDE!」のベストミュージックビデオ賞を受賞。</p></div></article>
@@ -180,7 +262,7 @@
       </section>
 
       <footer>
-        <div class="f-title serif">Hearts2Hearts MAGAZINE</div>
+        <div class="f-title">Hearts2Hearts MAGAZINE</div>
         <p>SM所属の8人組ガールズグループ、Hearts2Heartsのメンバー専門サイトです。<br />ファンダム名はS2U（ハチュ）。</p>
         <span class="preview-tag">PREVIEW 試作ページ</span>
       </footer>
