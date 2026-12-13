@@ -339,7 +339,7 @@
         document.querySelectorAll("section.block").forEach(function (sec) {
           var h2 = sec.querySelector("h2");
           if (!h2 || h2.textContent.trim() !== "写真") return;
-          var posts = Array.prototype.slice.call(sec.querySelectorAll(".photo-post"));
+          var posts = Array.prototype.slice.call(sec.querySelectorAll(".photo-tile"));
           if (posts.length < 2) return;
           var feeds = Array.prototype.slice.call(sec.querySelectorAll(".photo-feed, .fan-month"));
 
@@ -376,10 +376,10 @@
             var next = new Image();
             next.onload = function () { img.src = next.src; img.style.opacity = "1"; };
             next.src = srcOf(post);
-            var d = post.querySelector(".p-date");
-            var c = post.querySelector(".p-cap");
+            var d = post.querySelector(".pt-date");
             dateEl.textContent = d ? d.textContent : "";
-            capEl.textContent = c ? c.textContent : "";
+            var label = post.getAttribute("aria-label") || "";
+            capEl.textContent = label.replace(/^写真を開く（日付と説明が見られます）：/, "");
             countEl.textContent = (idx + 1) + " / " + posts.length;
             var pre = new Image();
             pre.src = srcOf(posts[(idx + 1) % posts.length]);
