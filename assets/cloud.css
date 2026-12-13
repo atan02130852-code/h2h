@@ -226,3 +226,4 @@ a { color: #d81b6a; }
   -webkit-text-fill-color: transparent;
 }
 .member-title .m-en { color: #8a7ba8; opacity: 1; }
+#profile { scroll-margin-top: 14px; }
