@@ -465,6 +465,15 @@
           play();
         }
 
+        if (location.hash === "#profile") {
+          var prof = document.getElementById("profile");
+          if (prof) {
+            var jumpProfile = function () { prof.scrollIntoView({ block: "start" }); };
+            requestAnimationFrame(jumpProfile);
+            setTimeout(jumpProfile, 350);
+          }
+        }
+
         document.querySelectorAll("section.block").forEach(function (sec) {
           var h2 = sec.querySelector("h2");
           if (!h2 || h2.textContent.trim() !== "写真") return;
