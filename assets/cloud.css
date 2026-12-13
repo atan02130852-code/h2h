@@ -56,10 +56,10 @@ body::before {
 
 h1, h2, h3, .round { font-family: "M PLUS Rounded 1c", "Noto Sans JP", sans-serif; }
 h1 {
-  font-family: "Kaisei Decol", serif; font-weight: 400;
+  font-family: "Kaisei Decol", serif; font-weight: 700;
   background: linear-gradient(92deg, #ff1f7a, #ff7a1f 32%, #8b3dff 68%, #00b7ff);
   -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 2px 0 rgba(255,255,255,.9));
+  -webkit-text-fill-color: transparent;
 }
 h2 { color: #fff; text-shadow: 0 3px 0 rgba(154,123,255,.45), 0 10px 24px rgba(120,90,200,.4); }
 
@@ -213,11 +213,16 @@ a { color: #d81b6a; }
   background: rgba(255,255,255,.88); border-radius: 28px; padding: 16px 22px;
   box-shadow: var(--shadow); backdrop-filter: blur(8px);
 }
-.member-title h1 { line-height: 1.25; }
+.member-title h1 { line-height: 1.25; background: none; color: inherit; -webkit-text-fill-color: inherit; }
 .h1-group {
   display: block; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 900;
   font-size: 15px; letter-spacing: .18em; color: #8a7ba8;
   background: none; -webkit-text-fill-color: #8a7ba8;
 }
-.h1-name { display: block; white-space: nowrap; font-size: 40px; }
+.h1-name {
+  display: block; white-space: nowrap; font-size: 42px; font-family: "Kaisei Decol", serif; font-weight: 700;
+  background: linear-gradient(92deg, #ff1f7a, #ff7a1f 45%, #8b3dff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-fill-color: transparent;
+}
 .member-title .m-en { color: #8a7ba8; opacity: 1; }
