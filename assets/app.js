@@ -335,25 +335,8 @@
           }
         }
 
-        /* ---------- メンバーページ写真：Apple風カルーセル（自動で回る） ---------- */
-        document.querySelectorAll("section.block").forEach(function (sec) {
-          var h2 = sec.querySelector("h2");
-          if (!h2 || h2.textContent.trim() !== "写真") return;
-          var tiles = Array.prototype.slice.call(sec.querySelectorAll(".photo-tile"));
-          if (tiles.length < 2) return;
-          var feeds = Array.prototype.slice.call(sec.querySelectorAll(".photo-feed, .fan-month"));
-
-          var items = tiles.map(function (tile) {
-            var im = tile.querySelector("img");
-            var d = tile.querySelector(".pt-date");
-            var label = (tile.getAttribute("aria-label") || "").replace(/^写真を開く（日付と説明が見られます）：/, "");
-            return {
-              src: im ? (im.getAttribute("data-full") || im.getAttribute("data-src") || im.getAttribute("src") || "") : "",
-              date: d ? d.textContent : "",
-              cap: label
-            };
-          });
-
+        /* ---------- メンバーページ写真：月ごとのApple風カルーセル（自動で回る） ---------- */
+        function buildAppleCarousel(items, insertAfter, feedsToHide) {
           var box = document.createElement("div");
           box.className = "apple-car";
           var trackHtml = items.map(function (it, i) {
@@ -368,12 +351,10 @@
               '<span class="ac-dots"></span>' +
               '<span class="ac-count"></span>' +
               '<button type="button" class="ac-pause" aria-label="一時停止">❚❚</button>' +
-            '</div>' +
-            '<button type="button" class="ss-toggle">一覧で見る</button>';
-          var sub = sec.querySelector(".sub");
-          if (sub && sub.nextSibling) sec.insertBefore(box, sub.nextSibling);
-          else sec.appendChild(box);
-          feeds.forEach(function (f) { f.style.display = "none"; });
+              '<button type="button" class="ac-toggle">一覧</button>' +
+            '</div>';
+          insertAfter.parentNode.insertBefore(box, insertAfter.nextSibling);
+          feedsToHide.forEach(function (f) { f.style.display = "none"; });
 
           var track = box.querySelector(".ac-track");
           var slides = Array.prototype.slice.call(box.querySelectorAll(".ac-slide"));
@@ -459,12 +440,14 @@
             pauseBtn.setAttribute("aria-label", paused ? "再生" : "一時停止");
             if (paused) { stop(); renderDots(); } else play();
           });
-          box.querySelector(".ss-toggle").addEventListener("click", function () {
+          box.querySelector(".ac-toggle").addEventListener("click", function () {
             gridMode = !gridMode;
-            feeds.forEach(function (f) { f.style.display = gridMode ? "" : "none"; });
+            feedsToHide.forEach(function (f) { f.style.display = gridMode ? "" : "none"; });
             track.style.display = gridMode ? "none" : "";
-            box.querySelector(".ac-bar").style.display = gridMode ? "none" : "";
-            this.textContent = gridMode ? "カルーセルで見る" : "一覧で見る";
+            dotsEl.style.display = gridMode ? "none" : "";
+            countEl.style.display = gridMode ? "none" : "";
+            pauseBtn.style.display = gridMode ? "none" : "";
+            this.textContent = gridMode ? "カルーセル" : "一覧";
             if (gridMode) stop(); else { goTo(idx, false); play(); }
           });
 
@@ -480,6 +463,30 @@
           loadAround(0);
           goTo(0, false);
           play();
+        }
+
+        document.querySelectorAll("section.block").forEach(function (sec) {
+          var h2 = sec.querySelector("h2");
+          if (!h2 || h2.textContent.trim() !== "写真") return;
+          var months = Array.prototype.slice.call(sec.querySelectorAll(".fan-month"));
+          months.forEach(function (monthHead) {
+            var feed = monthHead.nextElementSibling;
+            while (feed && !feed.classList.contains("photo-feed")) feed = feed.nextElementSibling;
+            if (!feed) return;
+            var tiles = Array.prototype.slice.call(feed.querySelectorAll(".photo-tile"));
+            if (tiles.length < 2) return;
+            var items = tiles.map(function (tile) {
+              var im = tile.querySelector("img");
+              var d = tile.querySelector(".pt-date");
+              var label = (tile.getAttribute("aria-label") || "").replace(/^写真を開く（日付と説明が見られます）：/, "");
+              return {
+                src: im ? (im.getAttribute("data-full") || im.getAttribute("data-src") || im.getAttribute("src") || "") : "",
+                date: d ? d.textContent : "",
+                cap: label
+              };
+            });
+            buildAppleCarousel(items, monthHead, [feed]);
+          });
         });
 
       })();

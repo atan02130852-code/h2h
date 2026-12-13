@@ -193,3 +193,19 @@ a { color: #d81b6a; }
   background: rgba(255,255,255,.92); color: #43355c; font-size: 14px; font-weight: 900;
   box-shadow: 0 8px 18px rgba(120,90,200,.22);
 }
+
+.ac-toggle {
+  padding: 10px 20px; border-radius: 999px; border: none; cursor: pointer;
+  background: rgba(255,255,255,.92); color: var(--ink); font: inherit; font-weight: 900; font-size: 13px;
+  box-shadow: 0 8px 18px rgba(120,90,200,.22);
+}
+.fan-month {
+  font-family: "M PLUS Rounded 1c", sans-serif; color: #fff; font-size: 22px;
+  text-shadow: 0 3px 0 rgba(154,123,255,.45), 0 10px 24px rgba(120,90,200,.4);
+  margin: 30px 0 4px;
+}
+.fan-month-count {
+  background: rgba(255,255,255,.92); color: var(--ink); border-radius: 999px;
+  font-size: 12px; font-weight: 900; padding: 3px 12px; margin-left: 10px; text-shadow: none;
+  vertical-align: 3px;
+}
