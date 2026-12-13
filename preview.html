@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>Hearts2Hearts MAGAZINE（試作）</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --paper: #faf6ef;
+        --ink: #1c1a17;
+        --ink-soft: #6b6459;
+        --accent: #d1204f;
+        --pink: #f3bcc9;
+        --line: #1c1a17;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; background: var(--paper); color: var(--ink);
+        font-family: "Noto Sans JP", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px 64px; }
+      .serif { font-family: "Noto Serif JP", serif; }
+
+      /* ---------- マストヘッド ---------- */
+      .masthead { text-align: center; padding: 28px 0 14px; border-bottom: 3px solid var(--line); }
+      .masthead .kicker { font-size: 11px; letter-spacing: .35em; font-weight: 700; color: var(--accent); }
+      .masthead h1 {
+        margin: 6px 0 2px; font-family: "Noto Serif JP", serif; font-weight: 900;
+        font-size: clamp(38px, 9vw, 72px); letter-spacing: .01em; line-height: 1.05;
+      }
+      .masthead .sub { font-size: 12.5px; letter-spacing: .2em; color: var(--ink-soft); font-weight: 700; }
+      .issue-bar {
+        display: flex; justify-content: space-between; gap: 12px;
+        padding: 8px 2px; border-bottom: 1px solid var(--line);
+        font-size: 11.5px; font-weight: 700; letter-spacing: .12em;
+      }
+
+      /* ---------- 表紙 ---------- */
+      .cover { position: relative; margin-top: 18px; }
+      .cover img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+      .cover-lines {
+        position: absolute; left: 14px; bottom: 14px; right: 14px;
+        display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+      }
+      .cover-lines .cl {
+        background: var(--paper); padding: 6px 12px; font-weight: 900;
+        font-family: "Noto Serif JP", serif; font-size: clamp(15px, 4vw, 24px); line-height: 1.3;
+      }
+      .cover-lines .cl em { font-style: normal; color: var(--accent); }
+      .cover-cap { font-size: 11.5px; color: var(--ink-soft); margin-top: 8px; }
+
+      /* ---------- セクション見出し ---------- */
+      .sec { margin-top: 48px; }
+      .sec-head { border-top: 3px solid var(--line); padding-top: 10px; display: flex; align-items: baseline; gap: 14px; }
+      .sec-head .no { font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 15px; color: var(--accent); }
+      .sec-head h2 { margin: 0; font-family: "Noto Serif JP", serif; font-weight: 900; font-size: clamp(24px, 6vw, 36px); }
+      .sec-head .en { font-size: 11px; letter-spacing: .3em; font-weight: 700; color: var(--ink-soft); }
+
+      /* ---------- 目次 ---------- */
+      .toc { list-style: none; margin: 18px 0 0; padding: 0; }
+      .toc li { border-bottom: 1px dotted #b9b0a0; }
+      .toc a {
+        display: flex; align-items: baseline; gap: 12px; padding: 12px 2px;
+        color: inherit; text-decoration: none; font-weight: 700; font-size: 16px;
+      }
+      .toc .pg { font-family: "Noto Serif JP", serif; font-weight: 900; color: var(--accent); min-width: 2.2em; }
+      .toc .dots { flex: 1; border-bottom: 1px dotted #b9b0a0; transform: translateY(-4px); }
+      .toc .note { font-size: 12px; color: var(--ink-soft); font-weight: 500; }
+
+      /* ---------- メンバー特集 ---------- */
+      .members { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 14px; margin-top: 20px; }
+      @media (min-width: 720px) { .members { grid-template-columns: repeat(4, 1fr); } }
+      .member { text-decoration: none; color: inherit; }
+      .member img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; filter: saturate(1.05); }
+      .member .m-no { font-size: 11px; font-weight: 900; letter-spacing: .2em; color: var(--accent); margin-top: 8px; }
+      .member .m-name { font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 22px; line-height: 1.2; }
+      .member .m-en { font-size: 11px; letter-spacing: .25em; font-weight: 700; color: var(--ink-soft); }
+      .member .m-meta { font-size: 12.5px; color: var(--ink-soft); margin-top: 3px; }
+
+      /* ---------- 歩み（編集記事風） ---------- */
+      .story { display: grid; gap: 0; margin-top: 8px; }
+      .story article { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid #ddd3c2; }
+      .story .date { font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 14px; color: var(--accent); padding-top: 3px; }
+      .story h3 { margin: 0 0 4px; font-family: "Noto Serif JP", serif; font-weight: 700; font-size: 18px; line-height: 1.45; }
+      .story p { margin: 0; font-size: 14px; line-height: 1.75; color: #3d382f; }
+      @media (max-width: 520px) { .story article { grid-template-columns: 1fr; gap: 2px; } }
+
+      /* ---------- 写真特集 ---------- */
+      .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 20px; }
+      .photo-grid figure { margin: 0; }
+      .photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+      .photo-grid figcaption { font-size: 12px; color: var(--ink-soft); margin-top: 6px; line-height: 1.6; }
+      .photo-grid .wide { grid-column: 1 / -1; }
+      .photo-grid .wide img { aspect-ratio: 16 / 9; }
+
+      /* ---------- フッター ---------- */
+      footer { margin-top: 56px; border-top: 3px solid var(--line); padding-top: 14px; text-align: center; }
+      footer .f-title { font-family: "Noto Serif JP", serif; font-weight: 900; font-size: 20px; }
+      footer p { font-size: 12px; color: var(--ink-soft); line-height: 1.8; }
+      .preview-tag {
+        display: inline-block; margin-top: 10px; padding: 4px 12px;
+        border: 1px solid var(--accent); color: var(--accent);
+        font-size: 11px; font-weight: 900; letter-spacing: .2em; border-radius: 999px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="masthead">
+        <div class="kicker">MEMBER MAGAZINE</div>
+        <h1>Hearts2Hearts</h1>
+        <div class="sub">ハーツ・トゥー・ハーツ メンバー専門マガジン</div>
+      </header>
+      <div class="issue-bar">
+        <span>2026年12月号</span>
+        <span>ファンダム S2U（ハチュ）</span>
+        <span>SM ENTERTAINMENT</span>
+      </div>
+
+      <section class="cover">
+        <img src="images/p0010.webp" alt="Hearts2Hearts メンバー8人" />
+        <div class="cover-lines">
+          <span class="cl">AAA 2026で<em>2冠</em>達成</span>
+          <span class="cl">日本デビュー曲『ICONIC HEART』<em>ゴールド認定</em></span>
+          <span class="cl">8人の素顔、<em>メンバー特集</em></span>
+        </div>
+        <p class="cover-cap">表紙：2025年2月24日、デビューショーケース「Chase Our Hearts」での8人。写真：スポーツ朝鮮</p>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head"><span class="no">01</span><h2>目次</h2><span class="en">CONTENTS</span></div>
+        <ul class="toc">
+          <li><a href="#members"><span class="pg">P.04</span>メンバー特集<span class="dots"></span><span class="note">8人のプロフィールと写真</span></a></li>
+          <li><a href="#story"><span class="pg">P.12</span>グループの歩み<span class="dots"></span><span class="note">デビューから今日まで</span></a></li>
+          <li><a href="#photos"><span class="pg">P.20</span>イベント衣装<span class="dots"></span><span class="note">ステージの8人</span></a></li>
+          <li><a href="frames/schedule.html"><span class="pg">P.28</span>この先の予定<span class="dots"></span><span class="note">出演情報</span></a></li>
+          <li><a href="frames/xkoe.html"><span class="pg">P.30</span>Xの声<span class="dots"></span><span class="note">話題のポスト</span></a></li>
+        </ul>
+      </section>
+
+      <section class="sec" id="members">
+        <div class="sec-head"><span class="no">02</span><h2>メンバー特集</h2><span class="en">MEMBERS</span></div>
+        <div class="members">
+          <a class="member" href="members/jiwoo.html"><img src="images/p0002.webp" alt="ジウ" loading="lazy" /><div class="m-no">No.01</div><div class="m-name">ジウ</div><div class="m-en">JIWOO</div><div class="m-meta">2006年9月7日生まれ</div></a>
+          <a class="member" href="members/carmen.html"><img src="images/p0126.webp" alt="カルメン" loading="lazy" /><div class="m-no">No.02</div><div class="m-name">カルメン</div><div class="m-en">CARMEN</div><div class="m-meta">2006年3月28日生まれ</div></a>
+          <a class="member" href="members/yuha.html"><img src="images/p0226.webp" alt="ユハ" loading="lazy" /><div class="m-no">No.03</div><div class="m-name">ユハ</div><div class="m-en">YUHA</div><div class="m-meta">2007年4月12日生まれ</div></a>
+          <a class="member" href="members/stella.html"><img src="images/p0314.webp" alt="ステラ" loading="lazy" /><div class="m-no">No.04</div><div class="m-name">ステラ</div><div class="m-en">STELLA</div><div class="m-meta">2007年6月18日生まれ</div></a>
+          <a class="member" href="members/juun.html"><img src="images/p0409.webp" alt="ジューン" loading="lazy" /><div class="m-no">No.05</div><div class="m-name">ジューン</div><div class="m-en">JUUN</div><div class="m-meta">2008年12月3日生まれ</div></a>
+          <a class="member" href="members/ana.html"><img src="images/p0491.webp" alt="エイナ" loading="lazy" /><div class="m-no">No.06</div><div class="m-name">エイナ</div><div class="m-en">A-NA</div><div class="m-meta">2008年12月20日生まれ</div></a>
+          <a class="member" href="members/ian.html"><img src="images/p0576.webp" alt="イアン" loading="lazy" /><div class="m-no">No.07</div><div class="m-name">イアン</div><div class="m-en">IAN</div><div class="m-meta">2009年10月9日生まれ</div></a>
+          <a class="member" href="members/yeon.html"><img src="images/p0009.webp" alt="イェオン" loading="lazy" /><div class="m-no">No.08</div><div class="m-name">イェオン</div><div class="m-en">YE-ON</div><div class="m-meta">2010年4月19日生まれ</div></a>
+        </div>
+      </section>
+
+      <section class="sec" id="story">
+        <div class="sec-head"><span class="no">03</span><h2>グループの歩み</h2><span class="en">OUR STORY</span></div>
+        <div class="story">
+          <article><div class="date">2026.12.12</div><div><h3>MUSIC BANK日本公演に出演</h3><p>東京・国立競技場「2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN」DAY 1で「Lemon Tang (Parade Ver.)」を披露。模様は12月29日にKBS WorldとHuluで放送・配信予定。</p></div></article>
+          <article><div class="date">2026.12.10</div><div><h3>『ICONIC HEART』ゴールド認定</h3><p>日本デビューシングルが累計出荷10万枚を突破し、日本レコード協会のゴールド認定を獲得。デビュー後初のゴールド認定となった。</p></div></article>
+          <article><div class="date">2026.12.05</div><div><h3>AAA 2026で2冠</h3><p>台湾・高雄の「AAA 2026」でベストアーティスト賞と「RUDE!」のベストミュージックビデオ賞を受賞。</p></div></article>
+          <article><div class="date">2026.08.12</div><div><h3>日本デビュー</h3><p>日本1stシングル『ICONIC HEART』をリリースし、日本デビューを果たした。</p></div></article>
+          <article><div class="date">2025.02.24</div><div><h3>『The Chase』でデビュー</h3><p>1stシングルアルバム『The Chase』をリリース。公式ファンダムネーム「S2U（ハチュ）」が発表された。</p></div></article>
+        </div>
+      </section>
+
+      <section class="sec" id="photos">
+        <div class="sec-head"><span class="no">04</span><h2>イベント衣装</h2><span class="en">STAGE LOOKS</span></div>
+        <div class="photo-grid">
+          <figure class="wide"><img src="images/p0789.webp" alt="AAA 2026でベストアーティスト賞を受けた8人" loading="lazy" /><figcaption>「AAA 2026」でベストアーティスト賞を受賞した8人（2026年12月5日）。写真：Star News</figcaption></figure>
+          <figure><img src="images/p0788.webp" alt="AAA 2026レッドカーペット" loading="lazy" /><figcaption>AAA 2026レッドカーペット、黒と白のドレスで（2026年12月5日）</figcaption></figure>
+          <figure><img src="images/p0764.webp" alt="ユニバーサル・スタジオ・ジャパン" loading="lazy" /><figcaption>USJスペシャルライブ、キティ＆ディアダニエルと記念撮影（2026年11月28日）</figcaption></figure>
+          <figure><img src="images/p0011.webp" alt="2026 MAMA AWARDSレッドカーペット" loading="lazy" /><figcaption>2026 MAMA AWARDSレッドカーペット（2026年11月20日）。写真：OSEN</figcaption></figure>
+          <figure><img src="images/p0013.webp" alt="MMA2026レッドカーペット" loading="lazy" /><figcaption>MMA2026レッドカーペット（2026年11月14日）。写真：OSEN</figcaption></figure>
+        </div>
+      </section>
+
+      <footer>
+        <div class="f-title serif">Hearts2Hearts MAGAZINE</div>
+        <p>SM所属の8人組ガールズグループ、Hearts2Heartsのメンバー専門サイトです。<br />ファンダム名はS2U（ハチュ）。</p>
+        <span class="preview-tag">PREVIEW 試作ページ</span>
+      </footer>
+    </div>
+  </body>
+</html>
