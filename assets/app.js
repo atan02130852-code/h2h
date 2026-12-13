@@ -335,23 +335,39 @@
           }
         }
 
-        /* ---------- メンバーページ写真：自動で回るスライドショー ---------- */
+        /* ---------- メンバーページ写真：Apple風カルーセル（自動で回る） ---------- */
         document.querySelectorAll("section.block").forEach(function (sec) {
           var h2 = sec.querySelector("h2");
           if (!h2 || h2.textContent.trim() !== "写真") return;
-          var posts = Array.prototype.slice.call(sec.querySelectorAll(".photo-tile"));
-          if (posts.length < 2) return;
+          var tiles = Array.prototype.slice.call(sec.querySelectorAll(".photo-tile"));
+          if (tiles.length < 2) return;
           var feeds = Array.prototype.slice.call(sec.querySelectorAll(".photo-feed, .fan-month"));
 
+          var items = tiles.map(function (tile) {
+            var im = tile.querySelector("img");
+            var d = tile.querySelector(".pt-date");
+            var label = (tile.getAttribute("aria-label") || "").replace(/^写真を開く（日付と説明が見られます）：/, "");
+            return {
+              src: im ? (im.getAttribute("data-full") || im.getAttribute("data-src") || im.getAttribute("src") || "") : "",
+              date: d ? d.textContent : "",
+              cap: label
+            };
+          });
+
           var box = document.createElement("div");
-          box.className = "slideshow";
+          box.className = "apple-car";
+          var trackHtml = items.map(function (it, i) {
+            return '<figure class="ac-slide" data-i="' + i + '">' +
+              '<img alt="" loading="lazy" />' +
+              '<figcaption><span class="ac-date">' + it.date + '</span>' +
+              '<span class="ac-cap">' + it.cap + '</span></figcaption></figure>';
+          }).join("");
           box.innerHTML =
-            '<div class="ss-stage"><img alt="" /></div>' +
-            '<div class="ss-meta"><div class="ss-date"></div><p class="ss-cap"></p></div>' +
-            '<div class="ss-bar">' +
-              '<button type="button" class="ss-btn ss-prev" aria-label="前の写真">‹</button>' +
-              '<span class="ss-count"></span>' +
-              '<button type="button" class="ss-btn ss-next" aria-label="次の写真">›</button>' +
+            '<div class="ac-track">' + trackHtml + '</div>' +
+            '<div class="ac-bar">' +
+              '<span class="ac-dots"></span>' +
+              '<span class="ac-count"></span>' +
+              '<button type="button" class="ac-pause" aria-label="一時停止">❚❚</button>' +
             '</div>' +
             '<button type="button" class="ss-toggle">一覧で見る</button>';
           var sub = sec.querySelector(".sub");
@@ -359,34 +375,58 @@
           else sec.appendChild(box);
           feeds.forEach(function (f) { f.style.display = "none"; });
 
-          var img = box.querySelector(".ss-stage img");
-          var dateEl = box.querySelector(".ss-date");
-          var capEl = box.querySelector(".ss-cap");
-          var countEl = box.querySelector(".ss-count");
-          var idx = 0, timer = null, resumeTimer = null, gridMode = false, inView = false;
+          var track = box.querySelector(".ac-track");
+          var slides = Array.prototype.slice.call(box.querySelectorAll(".ac-slide"));
+          var countEl = box.querySelector(".ac-count");
+          var dotsEl = box.querySelector(".ac-dots");
+          var pauseBtn = box.querySelector(".ac-pause");
+          var idx = 0, timer = null, resumeTimer = null, gridMode = false, inView = false, paused = false;
+          var DURATION = 2500;
 
-          function srcOf(post) {
-            var im = post.querySelector("img");
-            return im ? (im.getAttribute("data-full") || im.getAttribute("data-src") || im.getAttribute("src") || "") : "";
+          function loadAround(i) {
+            for (var k = i - 2; k <= i + 3; k++) {
+              var s = slides[(k + slides.length) % slides.length];
+              var im = s.querySelector("img");
+              if (im && !im.getAttribute("src")) im.setAttribute("src", items[Number(s.getAttribute("data-i"))].src);
+            }
           }
-          function show(i) {
-            idx = (i + posts.length) % posts.length;
-            var post = posts[idx];
-            img.style.opacity = "0";
-            var next = new Image();
-            next.onload = function () { img.src = next.src; img.style.opacity = "1"; };
-            next.src = srcOf(post);
-            var d = post.querySelector(".pt-date");
-            dateEl.textContent = d ? d.textContent : "";
-            var label = post.getAttribute("aria-label") || "";
-            capEl.textContent = label.replace(/^写真を開く（日付と説明が見られます）：/, "");
-            countEl.textContent = (idx + 1) + " / " + posts.length;
-            var pre = new Image();
-            pre.src = srcOf(posts[(idx + 1) % posts.length]);
+          function renderDots() {
+            var html = "";
+            for (var d = -2; d <= 2; d++) {
+              var n = idx + d;
+              if (n < 0 || n >= items.length) { html += '<span class="ac-dot ac-dot-off"></span>'; continue; }
+              html += d === 0
+                ? '<span class="ac-dot ac-dot-on"><span class="ac-fill"></span></span>'
+                : '<span class="ac-dot"></span>';
+            }
+            dotsEl.innerHTML = html;
+            countEl.textContent = (idx + 1) + " / " + items.length;
+            var fill = dotsEl.querySelector(".ac-fill");
+            if (fill && !paused && inView && !gridMode) {
+              fill.style.transition = "none";
+              fill.style.width = "0%";
+              requestAnimationFrame(function () {
+                fill.style.transition = "width " + DURATION + "ms linear";
+                fill.style.width = "100%";
+              });
+            } else if (fill) {
+              fill.style.width = "100%";
+            }
+          }
+          function goTo(i, smooth) {
+            idx = (i + items.length) % items.length;
+            var slide = slides[idx];
+            var left = slide.offsetLeft - (track.clientWidth - slide.clientWidth) / 2;
+            track.scrollTo({ left: left, behavior: smooth === false ? "auto" : "smooth" });
+            loadAround(idx);
+            renderDots();
           }
           function play() {
             stop();
-            timer = setInterval(function () { if (!document.hidden && !gridMode && inView) show(idx + 1); }, 2000);
+            timer = setInterval(function () {
+              if (!document.hidden && !gridMode && inView && !paused) goTo(idx + 1);
+            }, DURATION);
+            renderDots();
           }
           function stop() { if (timer) { clearInterval(timer); timer = null; } }
           function pauseThenResume() {
@@ -394,33 +434,51 @@
             if (resumeTimer) clearTimeout(resumeTimer);
             resumeTimer = setTimeout(play, 8000);
           }
-          box.querySelector(".ss-prev").addEventListener("click", function () { show(idx - 1); pauseThenResume(); });
-          box.querySelector(".ss-next").addEventListener("click", function () { show(idx + 1); pauseThenResume(); });
-          var touchX = null;
-          box.querySelector(".ss-stage").addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
-          box.querySelector(".ss-stage").addEventListener("touchend", function (e) {
-            if (touchX === null) return;
-            var dx = e.changedTouches[0].clientX - touchX;
-            if (Math.abs(dx) > 40) { show(idx + (dx < 0 ? 1 : -1)); pauseThenResume(); }
-            touchX = null;
+
+          var scrollTick = null;
+          track.addEventListener("scroll", function () {
+            if (scrollTick) return;
+            scrollTick = setTimeout(function () {
+              scrollTick = null;
+              var center = track.scrollLeft + track.clientWidth / 2;
+              var best = 0, bestDist = Infinity;
+              slides.forEach(function (s, i) {
+                var c = s.offsetLeft + s.clientWidth / 2;
+                var dist = Math.abs(c - center);
+                if (dist < bestDist) { bestDist = dist; best = i; }
+              });
+              if (best !== idx) { idx = best; loadAround(idx); renderDots(); }
+            }, 80);
           }, { passive: true });
+          track.addEventListener("touchstart", pauseThenResume, { passive: true });
+          track.addEventListener("mousedown", pauseThenResume);
+
+          pauseBtn.addEventListener("click", function () {
+            paused = !paused;
+            pauseBtn.textContent = paused ? "▶" : "❚❚";
+            pauseBtn.setAttribute("aria-label", paused ? "再生" : "一時停止");
+            if (paused) { stop(); renderDots(); } else play();
+          });
           box.querySelector(".ss-toggle").addEventListener("click", function () {
             gridMode = !gridMode;
             feeds.forEach(function (f) { f.style.display = gridMode ? "" : "none"; });
-            box.querySelector(".ss-stage").style.display = gridMode ? "none" : "";
-            box.querySelector(".ss-meta").style.display = gridMode ? "none" : "";
-            box.querySelector(".ss-bar").style.display = gridMode ? "none" : "";
-            this.textContent = gridMode ? "スライドショーで見る" : "一覧で見る";
-            if (gridMode) stop(); else play();
+            track.style.display = gridMode ? "none" : "";
+            box.querySelector(".ac-bar").style.display = gridMode ? "none" : "";
+            this.textContent = gridMode ? "カルーセルで見る" : "一覧で見る";
+            if (gridMode) stop(); else { goTo(idx, false); play(); }
           });
+
           if ("IntersectionObserver" in window) {
             new IntersectionObserver(function (entries) {
+              var was = inView;
               inView = entries[0].isIntersecting;
-            }, { threshold: 0.35 }).observe(box);
+              if (inView && !was) { goTo(idx, false); play(); }
+            }, { threshold: 0.3 }).observe(box);
           } else {
             inView = true;
           }
-          show(0);
+          loadAround(0);
+          goTo(0, false);
           play();
         });
 

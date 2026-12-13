@@ -146,3 +146,50 @@ a { color: #d81b6a; }
   background: rgba(255,255,255,.92); color: var(--ink); font: inherit; font-weight: 900; font-size: 13.5px;
   box-shadow: 0 8px 18px rgba(120,90,200,.22);
 }
+
+/* ---------- Apple風カルーセル ---------- */
+.apple-car { margin-top: 16px; }
+.ac-track {
+  display: flex; gap: 14px; overflow-x: auto; padding: 6px 11% 14px;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+  margin: 0 -16px;
+}
+.ac-track::-webkit-scrollbar { display: none; }
+.ac-slide {
+  flex: 0 0 78%; scroll-snap-align: center; margin: 0; position: relative;
+  border-radius: 28px; overflow: hidden; background: #2b2140;
+  box-shadow: 0 24px 44px rgba(90,60,160,.35);
+}
+.ac-slide img {
+  width: 100%; height: min(66vh, 600px); object-fit: cover; object-position: top; display: block;
+}
+.ac-slide figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 44px 20px 18px;
+  background: linear-gradient(180deg, rgba(20,10,40,0), rgba(20,10,40,.72));
+  color: #fff; display: flex; flex-direction: column; gap: 2px;
+}
+.ac-date { font-size: 13px; font-weight: 900; letter-spacing: .04em; }
+.ac-cap {
+  font-size: 13.5px; line-height: 1.55; opacity: .94;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ac-bar {
+  display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 10px;
+}
+.ac-dots { display: inline-flex; align-items: center; gap: 7px; }
+.ac-dot {
+  width: 8px; height: 8px; border-radius: 999px; background: rgba(90,70,140,.35);
+  display: inline-block; overflow: hidden;
+}
+.ac-dot-off { opacity: 0; }
+.ac-dot-on { width: 34px; background: rgba(90,70,140,.3); }
+.ac-fill { display: block; height: 100%; width: 0%; background: #43355c; border-radius: 999px; }
+.ac-count {
+  background: rgba(255,255,255,.92); border-radius: 999px; padding: 6px 16px;
+  font-weight: 900; font-size: 13px; box-shadow: 0 8px 18px rgba(120,90,200,.22);
+}
+.ac-pause {
+  width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer;
+  background: rgba(255,255,255,.92); color: #43355c; font-size: 14px; font-weight: 900;
+  box-shadow: 0 8px 18px rgba(120,90,200,.22);
+}
