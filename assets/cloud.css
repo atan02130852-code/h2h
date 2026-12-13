@@ -113,3 +113,36 @@ h2 { color: #fff; text-shadow: 0 3px 0 rgba(154,123,255,.45), 0 10px 24px rgba(1
 }
 a { color: #d81b6a; }
 .back-link { color: #fff; font-weight: 900; text-shadow: 0 2px 8px rgba(120,90,200,.6); }
+
+/* ---------- 写真スライドショー ---------- */
+.slideshow { margin-top: 16px; }
+.ss-stage {
+  background: var(--surface); border-radius: 30px; padding: 10px;
+  box-shadow: var(--shadow); backdrop-filter: blur(8px);
+}
+.ss-stage img {
+  width: 100%; height: min(68vh, 620px); object-fit: contain;
+  border-radius: 22px; transition: opacity .45s ease; background: rgba(255,255,255,.5);
+}
+.ss-meta {
+  background: var(--surface); border-radius: 24px; margin-top: 12px; padding: 12px 18px;
+  box-shadow: var(--shadow); backdrop-filter: blur(8px);
+}
+.ss-date { font-size: 13px; font-weight: 900; color: var(--accent); }
+.ss-cap { margin: 2px 0 0; font-size: 14px; line-height: 1.7; }
+.ss-bar { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 14px; }
+.ss-btn {
+  width: 52px; height: 52px; border-radius: 50%; border: none; cursor: pointer;
+  background: linear-gradient(135deg, #ff1f7a, #8b3dff); color: #fff;
+  font-size: 28px; font-weight: 900; line-height: 1;
+  box-shadow: 0 12px 24px rgba(242,78,140,.4);
+}
+.ss-count {
+  background: rgba(255,255,255,.92); border-radius: 999px; padding: 7px 18px;
+  font-weight: 900; font-size: 13.5px; box-shadow: 0 8px 18px rgba(120,90,200,.22);
+}
+.ss-toggle {
+  display: block; margin: 14px auto 0; padding: 10px 26px; border-radius: 999px; border: none; cursor: pointer;
+  background: rgba(255,255,255,.92); color: var(--ink); font: inherit; font-weight: 900; font-size: 13.5px;
+  box-shadow: 0 8px 18px rgba(120,90,200,.22);
+}

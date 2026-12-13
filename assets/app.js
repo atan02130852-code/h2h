@@ -335,4 +335,86 @@
           }
         }
 
+        /* ---------- メンバーページ写真：自動で回るスライドショー ---------- */
+        document.querySelectorAll("section.block").forEach(function (sec) {
+          var h2 = sec.querySelector("h2");
+          if (!h2 || h2.textContent.trim() !== "写真") return;
+          var posts = Array.prototype.slice.call(sec.querySelectorAll(".photo-post"));
+          if (posts.length < 2) return;
+          var feeds = Array.prototype.slice.call(sec.querySelectorAll(".photo-feed, .fan-month"));
+
+          var box = document.createElement("div");
+          box.className = "slideshow";
+          box.innerHTML =
+            '<div class="ss-stage"><img alt="" /></div>' +
+            '<div class="ss-meta"><div class="ss-date"></div><p class="ss-cap"></p></div>' +
+            '<div class="ss-bar">' +
+              '<button type="button" class="ss-btn ss-prev" aria-label="前の写真">‹</button>' +
+              '<span class="ss-count"></span>' +
+              '<button type="button" class="ss-btn ss-next" aria-label="次の写真">›</button>' +
+            '</div>' +
+            '<button type="button" class="ss-toggle">一覧で見る</button>';
+          var sub = sec.querySelector(".sub");
+          if (sub && sub.nextSibling) sec.insertBefore(box, sub.nextSibling);
+          else sec.appendChild(box);
+          feeds.forEach(function (f) { f.style.display = "none"; });
+
+          var img = box.querySelector(".ss-stage img");
+          var dateEl = box.querySelector(".ss-date");
+          var capEl = box.querySelector(".ss-cap");
+          var countEl = box.querySelector(".ss-count");
+          var idx = 0, timer = null, resumeTimer = null, gridMode = false;
+
+          function srcOf(post) {
+            var im = post.querySelector("img");
+            return im ? (im.getAttribute("data-full") || im.getAttribute("data-src") || im.getAttribute("src") || "") : "";
+          }
+          function show(i) {
+            idx = (i + posts.length) % posts.length;
+            var post = posts[idx];
+            img.style.opacity = "0";
+            var next = new Image();
+            next.onload = function () { img.src = next.src; img.style.opacity = "1"; };
+            next.src = srcOf(post);
+            var d = post.querySelector(".p-date");
+            var c = post.querySelector(".p-cap");
+            dateEl.textContent = d ? d.textContent : "";
+            capEl.textContent = c ? c.textContent : "";
+            countEl.textContent = (idx + 1) + " / " + posts.length;
+            var pre = new Image();
+            pre.src = srcOf(posts[(idx + 1) % posts.length]);
+          }
+          function play() {
+            stop();
+            timer = setInterval(function () { if (!document.hidden && !gridMode) show(idx + 1); }, 3500);
+          }
+          function stop() { if (timer) { clearInterval(timer); timer = null; } }
+          function pauseThenResume() {
+            stop();
+            if (resumeTimer) clearTimeout(resumeTimer);
+            resumeTimer = setTimeout(play, 8000);
+          }
+          box.querySelector(".ss-prev").addEventListener("click", function () { show(idx - 1); pauseThenResume(); });
+          box.querySelector(".ss-next").addEventListener("click", function () { show(idx + 1); pauseThenResume(); });
+          var touchX = null;
+          box.querySelector(".ss-stage").addEventListener("touchstart", function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+          box.querySelector(".ss-stage").addEventListener("touchend", function (e) {
+            if (touchX === null) return;
+            var dx = e.changedTouches[0].clientX - touchX;
+            if (Math.abs(dx) > 40) { show(idx + (dx < 0 ? 1 : -1)); pauseThenResume(); }
+            touchX = null;
+          }, { passive: true });
+          box.querySelector(".ss-toggle").addEventListener("click", function () {
+            gridMode = !gridMode;
+            feeds.forEach(function (f) { f.style.display = gridMode ? "" : "none"; });
+            box.querySelector(".ss-stage").style.display = gridMode ? "none" : "";
+            box.querySelector(".ss-meta").style.display = gridMode ? "none" : "";
+            box.querySelector(".ss-bar").style.display = gridMode ? "none" : "";
+            this.textContent = gridMode ? "スライドショーで見る" : "一覧で見る";
+            if (gridMode) stop(); else play();
+          });
+          show(0);
+          play();
+        });
+
       })();
