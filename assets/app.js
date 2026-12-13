@@ -405,7 +405,7 @@
           function play() {
             stop();
             timer = setInterval(function () {
-              if (!document.hidden && !gridMode && inView && !paused) goTo(idx + 1);
+              if (!document.hidden && !gridMode && inView && !paused) goTo(idx + 1, idx + 1 < items.length);
             }, DURATION);
             renderDots();
           }

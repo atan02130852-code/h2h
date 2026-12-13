@@ -209,3 +209,15 @@ a { color: #d81b6a; }
   font-size: 12px; font-weight: 900; padding: 3px 12px; margin-left: 10px; text-shadow: none;
   vertical-align: 3px;
 }
+.member-title {
+  background: rgba(255,255,255,.88); border-radius: 28px; padding: 16px 22px;
+  box-shadow: var(--shadow); backdrop-filter: blur(8px);
+}
+.member-title h1 { line-height: 1.25; }
+.h1-group {
+  display: block; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 900;
+  font-size: 15px; letter-spacing: .18em; color: #8a7ba8;
+  background: none; -webkit-text-fill-color: #8a7ba8;
+}
+.h1-name { display: block; white-space: nowrap; font-size: 40px; }
+.member-title .m-en { color: #8a7ba8; opacity: 1; }
