@@ -363,7 +363,7 @@
           var dateEl = box.querySelector(".ss-date");
           var capEl = box.querySelector(".ss-cap");
           var countEl = box.querySelector(".ss-count");
-          var idx = 0, timer = null, resumeTimer = null, gridMode = false;
+          var idx = 0, timer = null, resumeTimer = null, gridMode = false, inView = false;
 
           function srcOf(post) {
             var im = post.querySelector("img");
@@ -386,7 +386,7 @@
           }
           function play() {
             stop();
-            timer = setInterval(function () { if (!document.hidden && !gridMode) show(idx + 1); }, 3500);
+            timer = setInterval(function () { if (!document.hidden && !gridMode && inView) show(idx + 1); }, 2000);
           }
           function stop() { if (timer) { clearInterval(timer); timer = null; } }
           function pauseThenResume() {
@@ -413,6 +413,13 @@
             this.textContent = gridMode ? "スライドショーで見る" : "一覧で見る";
             if (gridMode) stop(); else play();
           });
+          if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (entries) {
+              inView = entries[0].isIntersecting;
+            }, { threshold: 0.35 }).observe(box);
+          } else {
+            inView = true;
+          }
           show(0);
           play();
         });
