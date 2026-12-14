@@ -8,10 +8,200 @@
     <title>Hearts2Hearts メンバーサイト</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Kaisei+Decol:wght@700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="assets/style.css?v=2" />
+    <link rel="stylesheet" href="assets/cloud.css?v=11" />
+    <style>
+      :root {
+        --ink: #43355c;
+        --ink-soft: #8a7ba8;
+        --pink: #ff4d9d;
+        --pink-deep: #ff1f7a;
+        --sky: #00b7ff;
+        --lav: #8b3dff;
+        --card: rgba(255, 255, 255, .82);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; overflow-x: hidden; }
+      .round { font-family: "M PLUS Rounded 1c", sans-serif; }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 18px 72px; position: relative; z-index: 1; }
+
+      /* ---------- 雲 ---------- */
+      .cloud {
+        position: fixed; z-index: 0; pointer-events: none;
+        background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,0));
+        border-radius: 50%; filter: blur(6px);
+        animation: drift linear infinite;
+      }
+      @keyframes drift {
+        from { transform: translateX(-12vw); }
+        to { transform: translateX(112vw); }
+      }
+      .sparkle { position: fixed; z-index: 0; pointer-events: none; color: #fff; text-shadow: 0 0 10px #ffd9ec; animation: twinkle 2.6s ease-in-out infinite; }
+      @keyframes rainbow { from { background-position: 0% 50%; } to { background-position: 220% 50%; } }
+      @keyframes twinkle { 0%,100% { opacity: .25; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
+
+      /* ---------- マストヘッド ---------- */
+      .masthead { text-align: center; padding: 36px 0 6px; }
+      .masthead .kicker {
+        display: inline-block; padding: 5px 18px; border-radius: 999px;
+        background: linear-gradient(90deg, var(--pink), var(--lav), var(--sky));
+        color: #fff; font-size: 11px; font-weight: 900; letter-spacing: .35em;
+        box-shadow: 0 6px 18px rgba(242, 78, 140, .35);
+      }
+      .masthead h1 {
+        margin: 14px 0 4px; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800;
+        font-size: clamp(42px, 10.5vw, 80px); line-height: 1.05; letter-spacing: .01em;
+        background: linear-gradient(92deg, #ff1f7a, #ff7a1f 30%, #ffd400 48%, #8b3dff 72%, #00b7ff);
+        background-size: 220% 100%; animation: rainbow 7s linear infinite;
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+        filter: drop-shadow(0 3px 0 rgba(255,255,255,.9)) drop-shadow(0 10px 22px rgba(154,123,255,.35));
+      }
+      .masthead .sub { font-weight: 900; font-size: 14px; letter-spacing: .18em; color: #fff; text-shadow: 0 2px 10px rgba(120,90,200,.55); }
+      .issue-bar {
+        display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 18px;
+      }
+      .issue-bar span {
+        background: var(--card); border-radius: 999px; padding: 6px 16px;
+        font-size: 12px; font-weight: 900; letter-spacing: .08em;
+        box-shadow: 0 6px 16px rgba(120,90,200,.18);
+      }
+
+      /* ---------- 表紙 ---------- */
+      .cover { position: relative; margin-top: 22px; }
+      .cover img {
+        display: block; width: 100%; height: auto;
+        border-radius: 36px; border: 6px solid rgba(255,255,255,.9);
+        box-shadow: 0 24px 48px rgba(120,90,200,.35);
+      }
+      .cover-lines {
+        position: relative; margin: 16px 16px 0; z-index: 2;
+        display: flex; flex-direction: column; align-items: flex-start; gap: 9px;
+      }
+      .cover-lines .cl {
+        background: rgba(255,255,255,.94); padding: 8px 18px; border-radius: 999px;
+        font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800;
+        font-size: clamp(15px, 4.2vw, 25px); line-height: 1.3;
+        box-shadow: 0 10px 24px rgba(120,90,200,.3);
+      }
+      .cover-lines .cl em { font-style: normal; color: var(--pink-deep); }
+      .cover-lines .cl.hot { background: linear-gradient(90deg, var(--pink-deep), #ff7a1f); color: #fff; transform: rotate(-2deg); }
+      .cover-lines .cl:nth-child(2) { transform: rotate(1.2deg); }
+      .cover-lines .cl:nth-child(3) { transform: rotate(-1deg); }
+      .cover-lines .cl.hot em { color: #fff7ae; }
+      .cover-cap { margin-top: 16px; font-size: 11.5px; color: #fff; text-shadow: 0 1px 6px rgba(120,90,200,.6); text-align: center; font-weight: 700; }
+
+      /* ---------- セクション見出し ---------- */
+      .sec { margin-top: 52px; }
+      .sec-head { display: flex; align-items: center; gap: 12px; }
+      .sec-head .no {
+        font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 14px; color: #fff;
+        background: linear-gradient(135deg, var(--pink), var(--lav));
+        border-radius: 999px; padding: 6px 14px; box-shadow: 0 8px 18px rgba(242,78,140,.35);
+      }
+      .sec-head h2 {
+        margin: 0; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800;
+        font-size: clamp(26px, 6.5vw, 38px); color: #fff;
+        text-shadow: 0 3px 0 rgba(154,123,255,.45), 0 10px 24px rgba(120,90,200,.4);
+      }
+      .sec-head .en { font-size: 11px; letter-spacing: .3em; font-weight: 900; color: #fff; background: rgba(67,53,92,.55); padding: 4px 12px; border-radius: 999px; }
+
+      .panel {
+        background: var(--card); border-radius: 32px; margin-top: 18px;
+        padding: 10px 22px; box-shadow: 0 18px 40px rgba(120,90,200,.22);
+        backdrop-filter: blur(8px);
+      }
+
+      /* ---------- 目次 ---------- */
+      .toc { list-style: none; margin: 0; padding: 6px 0; }
+      .toc li + li { border-top: 2px dotted #e5d5f5; }
+      .toc a {
+        display: flex; align-items: baseline; gap: 12px; padding: 14px 2px;
+        color: inherit; text-decoration: none; font-weight: 900; font-size: 16.5px;
+      }
+      .toc .pg { font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; color: var(--pink-deep); min-width: 2.4em; }
+      .toc .dots { flex: 1; border-bottom: 2px dotted #e5d5f5; transform: translateY(-4px); }
+      .toc .note { font-size: 12px; color: var(--ink-soft); font-weight: 700; }
+
+      /* ---------- メンバー特集 ---------- */
+      .members { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 14px; margin-top: 20px; }
+      @media (min-width: 720px) { .members { grid-template-columns: repeat(4, 1fr); } }
+      .member {
+        text-decoration: none; color: inherit;
+        background: linear-gradient(var(--card), var(--card)) padding-box, linear-gradient(150deg, #ff1f7a, #ff9a1f, #8b3dff, #00b7ff) border-box;
+        border: 4px solid transparent;
+        border-radius: 28px; padding: 10px 10px 14px; text-align: center;
+        box-shadow: 0 16px 34px rgba(120,90,200,.22); backdrop-filter: blur(8px);
+      }
+      .member img {
+        display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover;
+        border-radius: 20px;
+      }
+      .member .m-no { font-size: 11px; font-weight: 900; letter-spacing: .2em; color: var(--pink-deep); margin-top: 10px; }
+      .member .m-name { font-family: "Kaisei Decol", serif; font-weight: 400; font-size: 30px; line-height: 1.25; color: #43355c; }
+      .member .m-en { font-size: 11px; letter-spacing: .25em; font-weight: 900; color: var(--ink-soft); }
+      .member .m-meta { font-size: 12.5px; color: var(--ink-soft); margin-top: 3px; font-weight: 700; }
+
+      /* ---------- 歩み ---------- */
+      .story article { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 18px 0; }
+      .story article + article { border-top: 2px dotted #e5d5f5; }
+      .story .date {
+        font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 13.5px; color: #fff;
+        background: linear-gradient(135deg, var(--sky), var(--lav));
+        border-radius: 999px; padding: 5px 0; text-align: center; align-self: start;
+        box-shadow: 0 8px 16px rgba(111,195,255,.4);
+      }
+      .story h3 { margin: 2px 0 4px; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 18.5px; line-height: 1.45; }
+      .story p { margin: 0; font-size: 14px; line-height: 1.8; color: #5d4d80; }
+      @media (max-width: 520px) { .story article { grid-template-columns: 1fr; gap: 8px; } .story .date { justify-self: start; padding: 5px 16px; } }
+
+      /* ---------- 写真特集 ---------- */
+      .photo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px; }
+      .photo-grid figure {
+        margin: 0; background: var(--card); border-radius: 26px; padding: 9px 9px 12px;
+        box-shadow: 0 16px 34px rgba(120,90,200,.22); backdrop-filter: blur(8px);
+      }
+      .photo-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; }
+      .photo-grid figcaption { font-size: 12px; color: var(--ink-soft); margin-top: 8px; line-height: 1.65; font-weight: 700; padding: 0 4px; }
+      .photo-grid .wide { grid-column: 1 / -1; }
+      .photo-grid .wide img { aspect-ratio: 16 / 9; }
+
+      /* ---------- フッター ---------- */
+      footer { margin-top: 60px; text-align: center; }
+      footer .f-title {
+        font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; font-size: 24px; color: #fff;
+        text-shadow: 0 3px 0 rgba(154,123,255,.45), 0 10px 24px rgba(120,90,200,.4);
+      }
+      footer p { font-size: 12.5px; color: #fff; text-shadow: 0 1px 8px rgba(120,90,200,.65); line-height: 1.9; font-weight: 700; }
+      .preview-tag {
+        display: inline-block; margin-top: 10px; padding: 6px 18px; border-radius: 999px;
+        background: rgba(255,255,255,.9); color: var(--pink-deep);
+        font-size: 11px; font-weight: 900; letter-spacing: .2em;
+        box-shadow: 0 8px 18px rgba(120,90,200,.25);
+      }
+    
+      .timeline { list-style: none; padding: 0; display: grid; gap: 14px; margin-top: 18px; }
+      .timeline li { padding: 16px 20px; }
+      .timeline .t-date { font-weight: 900; color: var(--accent); font-family: "M PLUS Rounded 1c", sans-serif; }
+      .timeline h3 { margin: 4px 0 6px; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 18px; line-height: 1.5; }
+      .frame-cards { display: grid; gap: 14px; margin-top: 18px; }
+      .frame-card { display: block; text-decoration: none; color: inherit; background: var(--card); border-radius: 28px; padding: 20px 24px; box-shadow: 0 16px 34px rgba(120,90,200,.22); backdrop-filter: blur(8px); }
+      .frame-card h3 { margin: 0 0 6px; font-family: "M PLUS Rounded 1c", sans-serif; font-size: 21px; }
+      .frame-card .go { color: var(--pink-deep); font-weight: 900; }
+      .facts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+      .facts span { background: var(--card); border-radius: 999px; padding: 6px 16px; font-size: 12.5px; font-weight: 900; box-shadow: 0 6px 16px rgba(120,90,200,.18); }
+      .sec .sub { color: #fff; font-weight: 700; text-shadow: 0 1px 8px rgba(120,90,200,.65); }
+      footer .src, footer p { text-align: left; }
+    </style>
   </head>
   <body>
+<div class="cloud" style="width:420px;height:150px;top:4%;animation-duration:75s;"></div>
+    <div class="cloud" style="width:300px;height:110px;top:22%;animation-duration:95s;animation-delay:-40s;"></div>
+    <div class="cloud" style="width:520px;height:180px;top:48%;animation-duration:110s;animation-delay:-70s;"></div>
+    <div class="cloud" style="width:340px;height:120px;top:72%;animation-duration:85s;animation-delay:-25s;"></div>
+    <div class="cloud" style="width:460px;height:160px;top:88%;animation-duration:100s;animation-delay:-55s;"></div>
+    <span class="sparkle" style="top:12%;left:8%;font-size:20px;">✦</span>
+
 <nav class="site-nav" aria-label="メンバー一覧">
       <p class="nav-label">Hearts2Hearts コミュニティ</p>
       <div class="nav-links" id="navLinks">
@@ -33,28 +223,64 @@
     </nav>
     <main>
 <section class="view" id="view-top">
-        <figure class="hero">
-          <img src="images/p0010.webp" alt="Hearts2Hearts メンバー8人（2025年2月24日、デビューショーケースにて）" />
-          <figcaption>2025年2月24日、デビューショーケース「Chase Our Hearts」での8人。写真：スポーツ朝鮮</figcaption>
-        </figure>
+    <div class="wrap">
+      <header class="masthead">
+        <span class="kicker">MEMBER MAGAZINE</span>
+        <h1>Hearts2Hearts</h1>
+        <div class="sub">ハーツ・トゥー・ハーツ メンバー専門マガジン</div>
+      </header>
+      <div class="issue-bar">
+        <span>2026年12月号</span>
+        <span>ファンダム S2U（ハチュ）</span>
+        <span>SM ENTERTAINMENT</span>
+      </div>
+      <div class="facts">
+        <span>デビュー 2025年2月24日『The Chase』</span>
+        <span>メンバー 8人</span>
+        <span>日本デビュー 2026年8月12日『ICONIC HEART』</span>
+      </div>
 
-        <div class="lead">
-          <h1>Hearts2Hearts メンバーサイト</h1>
-          <p>SM所属の8人組ガールズグループ、Hearts2Heartsのメンバー専門サイトです。ファンダム名は <strong>S2U</strong>（ハチュ）。</p>
+      <section class="cover">
+        <img src="images/p0010.webp" alt="Hearts2Hearts メンバー8人（2025年2月24日、デビューショーケースにて）" />
+        <div class="cover-lines">
+          <span class="cl hot">大晦日「MBC歌謡大祭典」<em>出演決定！</em></span>
+          <span class="cl">AAA 2026で<em>2冠</em>達成！</span>
+          <span class="cl">8人の素顔、<em>メンバー特集</em></span>
         </div>
+        <p class="cover-cap">表紙：2025年2月24日、デビューショーケース「Chase Our Hearts」での8人。写真：スポーツ朝鮮</p>
+      </section>
 
-        <dl class="group-facts">
-          <div><dt>デビュー</dt><dd>2025年2月24日『The Chase』</dd></div>
-          <div><dt>所属</dt><dd>SMエンタテインメント</dd></div>
-          <div><dt>メンバー</dt><dd>8人</dd></div>
-          <div><dt>ファンダム名</dt><dd>S2U（ハチュ）</dd></div>
-          <div><dt>日本デビュー</dt><dd>2026年8月12日『ICONIC HEART』</dd></div>
-        </dl>
+      <section class="sec">
+        <div class="sec-head"><span class="no">01</span><h2>目次</h2><span class="en">CONTENTS</span></div>
+        <div class="panel">
+          <ul class="toc">
+            <li><a href="#members"><span class="pg">P.04</span>メンバー特集<span class="dots"></span><span class="note">8人のプロフィールと写真</span></a></li>
+            <li><a href="#story"><span class="pg">P.12</span>グループの歩み<span class="dots"></span><span class="note">デビューから今日まで</span></a></li>
+            <li><a href="#photos"><span class="pg">P.20</span>イベント衣装<span class="dots"></span><span class="note">ステージの8人</span></a></li>
+            <li><a href="frames/schedule.html"><span class="pg">P.28</span>この先の予定<span class="dots"></span><span class="note">出演情報</span></a></li>
+            <li><a href="frames/xkoe.html"><span class="pg">P.30</span>Xの声<span class="dots"></span><span class="note">話題のポスト</span></a></li>
+          </ul>
+        </div>
+      </section>
 
-        <section class="block">
-          <h2>グループの歩み</h2>
-          <p class="sub">Hearts2Hearts全体の主な出来事を、新しい順（上が最新・下が最古）にまとめています。</p>
-          <ol class="timeline collapsed" id="groupTimeline">
+      <section class="sec" id="members">
+        <div class="sec-head"><span class="no">02</span><h2>メンバー特集</h2><span class="en">MEMBERS</span></div>
+        <div class="members">
+          <a class="member" href="members/jiwoo.html#profile"><img src="images/p0002.webp" alt="ジウ" loading="lazy" /><div class="m-no">No.01</div><div class="m-name">ジウ</div><div class="m-en">JIWOO</div><div class="m-meta">2006年9月7日生まれ</div></a>
+          <a class="member" href="members/carmen.html#profile"><img src="images/p0126.webp" alt="カルメン" loading="lazy" /><div class="m-no">No.02</div><div class="m-name">カルメン</div><div class="m-en">CARMEN</div><div class="m-meta">2006年3月28日生まれ</div></a>
+          <a class="member" href="members/yuha.html#profile"><img src="images/p0226.webp" alt="ユハ" loading="lazy" /><div class="m-no">No.03</div><div class="m-name">ユハ</div><div class="m-en">YUHA</div><div class="m-meta">2007年4月12日生まれ</div></a>
+          <a class="member" href="members/stella.html#profile"><img src="images/p0314.webp" alt="ステラ" loading="lazy" /><div class="m-no">No.04</div><div class="m-name">ステラ</div><div class="m-en">STELLA</div><div class="m-meta">2007年6月18日生まれ</div></a>
+          <a class="member" href="members/juun.html#profile"><img src="images/p0409.webp" alt="ジューン" loading="lazy" /><div class="m-no">No.05</div><div class="m-name">ジューン</div><div class="m-en">JUUN</div><div class="m-meta">2008年12月3日生まれ</div></a>
+          <a class="member" href="members/ana.html#profile"><img src="images/p0491.webp" alt="エイナ" loading="lazy" /><div class="m-no">No.06</div><div class="m-name">エイナ</div><div class="m-en">A-NA</div><div class="m-meta">2008年12月20日生まれ</div></a>
+          <a class="member" href="members/ian.html#profile"><img src="images/p0576.webp" alt="イアン" loading="lazy" /><div class="m-no">No.07</div><div class="m-name">イアン</div><div class="m-en">IAN</div><div class="m-meta">2009年10月9日生まれ</div></a>
+          <a class="member" href="members/yeon.html#profile"><img src="images/p0009.webp" alt="イェオン" loading="lazy" /><div class="m-no">No.08</div><div class="m-name">イェオン</div><div class="m-en">YE-ON</div><div class="m-meta">2010年4月19日生まれ</div></a>
+        </div>
+      </section>
+
+      <section class="sec" id="story">
+        <div class="sec-head"><span class="no">03</span><h2>グループの歩み</h2><span class="en">OUR STORY</span></div>
+        <p class="sub">Hearts2Hearts全体の主な出来事を、新しい順（上が最新・下が最古）にまとめています。</p>
+        <ol class="timeline collapsed" id="groupTimeline">
             <li><div class="t-date">2026年12月14日</div><div class="t-body"><h3>「2026 MBC歌謡大祭典」への出演が発表</h3><p>12月31日20:50（韓国時間）から放送される年末音楽特番「2026 MBC歌謡大祭典：シャウトアウト」の出演者ラインナップ37組が発表され、Hearts2Heartsの出演が決まった。MCはSHINeeのミンホ、aespaのKARINA、TWSのドフンが務める。</p><p class="src">出典：<a href="https://www.soompi.com/article/1896878wpp/2026-mbc-music-festival-announces-star-studded-lineup" target="_blank" rel="noopener">Soompi（2026年12月14日）</a>／<a href="https://www.mydaily.co.kr/page/view/2026121408062245340" target="_blank" rel="noopener">MyDaily（2026年12月14日）</a></p></div></li>
             <li><div class="t-date">2026年12月13日</div><div class="t-body"><h3>MUSIC BANK日本公演を終え金浦空港に帰国</h3><p>東京・MUFGスタジアム（国立競技場）で開催された「2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN」の日程を終え、12月13日午後に金浦国際空港を通じて日本から帰国した。</p><p class="src">出典：<a href="https://www2.newsen.com/news_view.php?uid=202612131722521310" target="_blank" rel="noopener">Newsen（2026年12月13日）</a></p></div></li>
             <li><div class="t-date">2026年12月12日</div><div class="t-body"><h3>「2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN」DAY 1に出演</h3><p>東京・MUFGスタジアム（国立競技場）で開催されたKBSの年末K-POP特番「2026 MUSIC BANK GLOBAL FESTIVAL IN JAPAN」のDAY 1に出演し、「Lemon Tang (Parade Ver.)」と日本デビュー曲「ICONIC HEART」を披露した。DAY 1にはMISAMO、NAYEON（TWICE）、ATEEZ、aespa、NiziU、INI、RIIZE、TWS、NCT WISH、KickFlip、ALPHA DRIVE ONEも出演した。この日の模様は12月29日にKBS WorldとHuluで放送・配信される予定です。</p><p class="src">出典：<a href="https://www.mapion.co.jp/news/release/000000146.000058351-all/" target="_blank" rel="noopener">MUSIC BANK GLOBAL FESTIVAL IN JAPAN 公式発表（PR TIMES）</a>／<a href="https://news.yahoo.co.jp/articles/69de71b9de9489e2ee07a3794257ca1177a074fc" target="_blank" rel="noopener">Kstyle（DAY1レポート、2026年12月14日）</a></p></div></li>
@@ -90,14 +316,14 @@
             <li><div class="t-date">2025年2月24日</div><div class="t-body"><h3>『The Chase』でデビュー</h3><p>1stシングルアルバム『The Chase』をリリースし、デビューショーケース「Chase Our Hearts」を開催。公式ファンダムネーム「S2U（ハチュ）」が発表された。</p></div></li>
             <li><div class="t-date">2025年1月12日</div><div class="t-body"><h3>デビュー予告映像を公開</h3><p>高尺スカイドームで開催されたSM創立30周年コンサート「SMTOWN LIVE 2025」で、グループ名とメンバーが初めて公開された。</p></div></li>
           </ol>
-          <button type="button" class="more-btn" id="groupTimelineMore">もっと見る</button>
-          <p class="src">出典：<a href="https://ja.wikipedia.org/wiki/Hearts2Hearts" target="_blank" rel="noopener">Wikipedia「Hearts2Hearts」</a></p>
-        </section>
+        <button type="button" class="more-btn" id="groupTimelineMore">もっと見る</button>
+        <p class="src">出典：<a href="https://ja.wikipedia.org/wiki/Hearts2Hearts" target="_blank" rel="noopener">Wikipedia「Hearts2Hearts」</a></p>
+      </section>
 
-        <section class="block">
-          <h2>イベント衣装</h2>
-          <p class="sub">イベントや音楽番組のステージ衣装の写真です。新しい順に並べています。写真をタップすると、日付と説明が見られます。</p>
-          <div class="photo-feed">
+      <section class="sec" id="photos">
+        <div class="sec-head"><span class="no">04</span><h2>イベント衣装</h2><span class="en">STAGE LOOKS</span></div>
+        <p class="sub">イベントや音楽番組のステージ衣装の写真です。新しい順に並べています。写真をタップすると、日付と説明が見られます。</p>
+        <div class="photo-feed">
             <article class="photo-post">
               <img src="images/p0789.webp" data-full="images/p0789.webp" decoding="async" alt="「AAA 2026」でベストアーティスト賞を受けたHearts2Hearts（2026年12月5日）" loading="lazy" />
               <div class="p-body"><div class="p-date">2026年12月5日</div><p class="p-cap">「2026 Asia Artist Awards（AAA 2026）」DAY 1（高雄国家体育場）で「AAAベストアーティスト賞」を受賞し、ステージで喜びを語った8人。写真：Star News</p></div>
@@ -170,33 +396,33 @@
               <img src="images/p0023.webp" data-full="images/p0023.webp" decoding="async" alt="ファンが撮影したHearts2Heartsのステージ集合写真（2025年6月）" loading="lazy" />
               <div class="p-body"><div class="p-date">2025年6月</div><p class="p-cap"><span class="fan-badge">ファン撮影</span>ステージ上でポーズを決める8人。制服風のステージ衣装で、客席側から撮影された集合カット。撮影：ファンサイト Meiyou0108（X）</p></div>
             </article>
-          </div>
-        </section>
+          
+      </section>
 
-        <section class="block">
-          <h2>予定とXの声</h2>
-          <p class="sub">これから出るイベント・出演情報と、話題になっているXのポストの場所です。</p>
-          <div class="frame-cards">
-            <a class="frame-card" href="frames/schedule.html">
-              <h3>この先の予定</h3>
-              <p>出演が決まっているイベントやライブ、メディア出演などの予定を、公式発表のあるものだけ載せます。</p>
-              <p class="go">予定を見る →</p>
-            </a>
-            <a class="frame-card" href="frames/xkoe.html">
-              <h3>Xの声</h3>
-              <p>話題になっているXのポストそのものを紹介する枠です。</p>
-              <p class="go">枠を開く →</p>
-            </a>
-          </div>
-        </section>
+      <section class="sec">
+        <div class="sec-head"><span class="no">05</span><h2>予定とXの声</h2><span class="en">SCHEDULE &amp; VOICES</span></div>
+        <div class="frame-cards">
+          <a class="frame-card" href="frames/schedule.html">
+            <h3>この先の予定</h3>
+            <p>出演が決まっているイベントやライブ、メディア出演などの予定を、公式発表のあるものだけ載せます。</p>
+            <p class="go">予定を見る →</p>
+          </a>
+          <a class="frame-card" href="frames/xkoe.html">
+            <h3>Xの声</h3>
+            <p>話題になっているXのポストそのものを紹介する枠です。</p>
+            <p class="go">枠を開く →</p>
+          </a>
+        </div>
+      </section>
 
-        <footer>
+      <footer>
           <p>プロフィール・来歴の出典：<a href="https://ja.wikipedia.org/wiki/Hearts2Hearts" target="_blank" rel="noopener">Wikipedia「Hearts2Hearts」</a>／<a href="https://kpop-concert.jp/artists/hearts2hearts/introduction" target="_blank" rel="noopener">K-POPコンサートナビ</a></p>
           <p>写真出典：スポーツ朝鮮、girlswalker、Koreaboo、WowKorea（Infoseekニュース）、Shopee Indonesia、CHOEAEDOL、公式X・Instagram（kpopping経由）、Dispatch、MBC K-POP、Detik、Soompi、SBS연예뉴스、KoreanIndo、Weverse、ORICON NEWS、MyDaily、スター뉴스、スポーツソウル日本版、日刊スポーツ、SBS「人気歌謡」公式、KBS、MBC、Cineplay、KapanLagi、トップスター뉴스、Newsen、bntニュース、Xportsnews、スポーツQ、일간스포츠（isplus）、ユニバーサル・スタジオ・ジャパンほか</p>
           <p>韓国語検索で集めた写真の出典：X（xstalk経由）、kpopping、Weverse、뉴스컬처、싱글리스트、톱스타뉴스、엑스포츠뉴스、OSEN、Dispatch、Newsen、최애돌、Fanplus、KpopVisage、링크서치、DAZED KOREA、SBS「人気歌謡」公式ファンカム ほか韓国のメディア・ファンページ・ファンコミュニティ</p>
           <p>ファン撮影写真の出典：ファンサイト Universe、Gravity、Melody、anson、Cake、LuckyClover、suar mentari、HELLO、forYu07／foryu07、YuBunny、Blooming、uaaii、Candy Diary、uNeed、minuit、ALL FOR STELLA、SOAR、Purple Pearl、Deer、LUNANA、sky、Take my Love!、muse.、CLOUD、IanToT、MOON、LoveLetter、ON、Calvina、Iloveyeon、Ayla、YUNU、Meiyou0108、jiyaoli_（X／kpopping経由）、BerryCream、Dome、Mochiほか各ファンサイト（kpopping経由）</p>
           <p>このサイトはニュースポータルとは別の、Hearts2Hearts専用サイトです。</p>
         </footer>
+    </div>
       </section>
     </main>
 
@@ -213,8 +439,6 @@
       </figure>
       <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="次の写真">›</button>
     </div>
-
-    
 
     <script src="assets/app.js?v=11"></script>
   </body>
